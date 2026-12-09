@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
+<html lang="bn"><head>
     <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=32c096dc-12a9-424d-88db-2ebfc00a8a46
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Crack Competitive Bangla | Pranab Gope</title>
     <style>
@@ -498,7 +500,7 @@
 <div class="main-container">
 
     <!-- ================= ADMIN CONTROL PANEL (শুধুমাত্র পাসওয়ার্ড দিলে খুলবে) ================= -->
-    <div id="admin-dashboard">
+    <div id="admin-dashboard" style="display: none;">
         <div class="admin-header">
             <div>
                 <h2 style="color: var(--green-dark); font-size: 1.15rem;">🛠️ Admin Control Panel (Pranab Gope)</h2>
@@ -527,7 +529,11 @@
                 </div>
                 <div class="form-group">
                     <label>প্রশ্ন ও উত্তর (নিচের ফরম্যাটে পেস্ট করো):</label>
-                    <textarea id="new-test-raw" class="form-control" placeholder="প্রশ্ন | অপশন A | অপশন B | অপশন C | অপশন D | সঠিক অপশন (A/B/C/D)&#10;&#10;উদাহরণ:&#10;ডেঙ্গি জ্বর কোন মশার কামড়ে হয়? | অ্যানোফিলিস | কিউলেক্স | এডিস | মাছি | C&#10;ভারতের বর্তমান রাষ্ট্রপতি কে? | দ্রৌপদী মুর্মু | রামনাথ কোবিন্দ | জগদীপ ধনখড় | কেউ নন | A"></textarea>
+                    <textarea id="new-test-raw" class="form-control" placeholder="প্রশ্ন | অপশন A | অপশন B | অপশন C | অপশন D | সঠিক অপশন (A/B/C/D)
+
+উদাহরণ:
+ডেঙ্গি জ্বর কোন মশার কামড়ে হয়? | অ্যানোফিলিস | কিউলেক্স | এডিস | মাছি | C
+ভারতের বর্তমান রাষ্ট্রপতি কে? | দ্রৌপদী মুর্মু | রামনাথ কোবিন্দ | জগদীপ ধনখড় | কেউ নন | A"></textarea>
                 </div>
                 <button class="btn-green" style="width:100%;" onclick="addNewMockTest()">➕ Mock Test পাবলিশ করো</button>
             </div>
@@ -566,9 +572,7 @@
     </div>
 
     <!-- Notice Strip -->
-    <div class="notice-strip" id="site-notice">
-        📢 <strong>নোটিশ:</strong> নিয়মিত ফ্রি মক টেস্ট ও স্টাডি নোটস পেতে আমাদের সাথে যুক্ত থাকো।
-    </div>
+    <div class="notice-strip" id="site-notice">📢 নোটিশ: নিয়মিত ফ্রি মক টেস্ট ও স্টাডি নোটস পেতে আমাদের সাথে যুক্ত থাকো।</div>
 
     <!-- Navigation Tabs -->
     <div class="tabs-bar">
@@ -579,7 +583,7 @@
 
     <!-- ================= TAB 1: MOCK TESTS ================= -->
     <div id="panel-mock" class="section-panel active">
-        <div id="mock-list-container"></div>
+        <div id="mock-list-container" style="display: block;"></div>
 
         <!-- Active Quiz Screen -->
         <div id="quiz-play-area" style="display:none;">
@@ -623,7 +627,7 @@
 </footer>
 
 <!-- Admin Login Modal -->
-<div class="modal-backdrop" id="admin-login-modal">
+<div class="modal-backdrop" id="admin-login-modal" style="display: none;">
     <div class="modal-box">
         <h3 style="color: var(--blue-dark); margin-bottom: 6px;">🔒 Admin Login</h3>
         <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 14px;">শুধুমাত্র ওয়েবসাইট অ্যাডমিন (Pranab Gope) লগইন করতে পারবেন।</p>
@@ -639,13 +643,520 @@
 </div>
 
 <script id="site-data-script">
-    // এই ডেটাগুলো তুমি Admin Panel থেকে লগইন করে সরাসরি পরিবর্তন, আপলোড বা ডিলিট করতে পারবে
     let SITE_CONFIG = {
-        adminPassword: "pranab123",
-        noticeText: "📢 নোটিশ: নিয়মিত ফ্রি মক টেস্ট ও স্টাডি নোটস পেতে আমাদের সাথে যুক্ত থাকো।",
-        mockTests: [],
-        pdfNotes: []
-    };
+    "adminPassword": "Pranab@610",
+    "noticeText": "📢 নোটিশ: নিয়মিত ফ্রি মক টেস্ট ও স্টাডি নোটস পেতে আমাদের সাথে যুক্ত থাকো।",
+    "mockTests": [
+        {
+            "title": "Clerkship Gk Mock Test - 1",
+            "timeMins": 30,
+            "negMark": 0.25,
+            "questions": [
+                {
+                    "q": "ডেঙ্গি জ্বর কোন বাহকের মাধ্যমে ছড়ায়?",
+                    "options": [
+                        "অ্যানোফিলিস মশা",
+                        "কিউলেক্স মশা",
+                        "এডিস মশা",
+                        "মাছি"
+                    ],
+                    "ans": 2
+                },
+                {
+                    "q": "জাতক কী?",
+                    "options": [
+                        "রাম ও সীতার কাহিনি",
+                        "পশুপাখি নিয়ে লেখা কবিতা",
+                        "বুদ্ধের পূর্বজন্মের কাহিনি",
+                        "জৈনদের ধর্মগ্রন্থ"
+                    ],
+                    "ans": 2
+                },
+                {
+                    "q": "LPG (তরলীকৃত পেট্রোলিয়াম গ্যাস)-এর প্রধান উপাদান কী?",
+                    "options": [
+                        "মিথেন ও ইথেন",
+                        "হাইড্রোজেন ও অক্সিজেন",
+                        "কার্বন মনোক্সাইড ও হাইড্রোজেন",
+                        "বিউটেন ও প্রোপেন"
+                    ],
+                    "ans": 3
+                },
+                {
+                    "q": "যোগ জলপ্রপাত (গেরসোপ্পা) কোন নদী সৃষ্টি করেছে?",
+                    "options": [
+                        "কাবেরী",
+                        "তুঙ্গভদ্রা",
+                        "কৃষ্ণা",
+                        "শরাবতী"
+                    ],
+                    "ans": 3
+                },
+                {
+                    "q": "সংবিধানের কোন তফসিলে স্বীকৃত ভাষাগুলির তালিকা আছে?",
+                    "options": [
+                        "সপ্তম তফসিল",
+                        "অষ্টম তফসিল",
+                        "নবম তফসিল",
+                        "দশম তফসিল"
+                    ],
+                    "ans": 1
+                },
+                {
+                    "q": "কুষাণ রাজা কনিষ্কের রাজধানী ছিল—",
+                    "options": [
+                        "পাটলিপুত্র",
+                        "পুরুষপুর",
+                        "তক্ষশিলা",
+                        "উজ্জয়িনী"
+                    ],
+                    "ans": 1
+                },
+                {
+                    "q": "কোন হরমোনকে 'জরুরি অবস্থার হরমোন' বা 'লড়াই বা পলায়নের হরমোন' বলা হয়?",
+                    "options": [
+                        "অ্যাড্রিনালিন",
+                        "ইনসুলিন",
+                        "থাইরক্সিন",
+                        "ইস্ট্রোজেন"
+                    ],
+                    "ans": 0
+                },
+                {
+                    "q": "ভারতের রাষ্ট্রপতি হওয়ার ন্যূনতম বয়স কত?",
+                    "options": [
+                        "25 বছর",
+                        "30 বছর",
+                        "35 বছর",
+                        "40 বছর"
+                    ],
+                    "ans": 2
+                },
+                {
+                    "q": "'কুচিপুড়ি' কোন রাজ্যের ধ্রুপদী নৃত্য?",
+                    "options": [
+                        "তামিলনাড়ু",
+                        "কর্ণাটক",
+                        "ওড়িশা",
+                        "অন্ধ্রপ্রদেশ"
+                    ],
+                    "ans": 3
+                },
+                {
+                    "q": "গণপরিষদ কবে ভারতের সংবিধান গ্রহণ করে?",
+                    "options": [
+                        "15 আগস্ট 1947",
+                        "26 নভেম্বর 1949",
+                        "26 জানুয়ারি 1950",
+                        "24 জানুয়ারি 1950"
+                    ],
+                    "ans": 1
+                },
+                {
+                    "q": "নিচের কোনটি মানবদেহের দীর্ঘতম কোশ?",
+                    "options": [
+                        "স্নায়ুকোশ",
+                        "অস্থিকোশ",
+                        "পেশিকোশ",
+                        "রক্তকণিকা"
+                    ],
+                    "ans": 0
+                },
+                {
+                    "q": "মানবদেহের ক্ষুদ্রতম অস্থি কোনটি?",
+                    "options": [
+                        "ফিমার (ঊর্বস্থি)",
+                        "স্টেপিস (রেকাব)",
+                        "ইনকাস (নেহাই)",
+                        "ম্যালিয়াস (মুগুর)"
+                    ],
+                    "ans": 1
+                },
+                {
+                    "q": "ভারতের কোনো রাজ্যের প্রথম মহিলা মুখ্যমন্ত্রী কে ছিলেন?",
+                    "options": [
+                        "সুচেতা কৃপালনী",
+                        "নন্দিনী শতপথী",
+                        "জয়ললিতা",
+                        "মমতা বন্দ্যোপাধ্যায়"
+                    ],
+                    "ans": 0
+                },
+                {
+                    "q": "'দ্য স্টারি নাইট' ছবিটি কে এঁকেছেন?",
+                    "options": [
+                        "পাবলো পিকাসো",
+                        "ভিনসেন্ট ভ্যান গঘ",
+                        "ক্লদ মোনে",
+                        "সালভাদর দালি"
+                    ],
+                    "ans": 1
+                },
+                {
+                    "q": "কোনারকের সূর্যমন্দির কে নির্মাণ করেন?",
+                    "options": [
+                        "অনন্তবর্মন চোড়গঙ্গ",
+                        "খারবেল",
+                        "রাজরাজ চোল",
+                        "প্রথম নরসিংহদেব"
+                    ],
+                    "ans": 3
+                },
+                {
+                    "q": "ভারতীয় রেলের সহায়ক সংস্থা IRCTC-চালিত প্রথম 'বেসরকারি' ট্রেনের নাম কী?",
+                    "options": [
+                        "তেজস এক্সপ্রেস",
+                        "স্বর্ণ শতাব্দী",
+                        "গতিমান এক্সপ্রেস",
+                        "দুরন্ত এক্সপ্রেস"
+                    ],
+                    "ans": 0
+                },
+                {
+                    "q": "2026 সালে শান্তিতে নোবেল পুরস্কার কে পেয়েছেন?",
+                    "options": [
+                        "মারিয়া কোরিনা মাচাদো",
+                        "নিহন হিদানকিও",
+                        "নবী পিল্লাই",
+                        "নার্গিস মোহাম্মদি"
+                    ],
+                    "ans": 2
+                },
+                {
+                    "q": "'পুনা চুক্তি' (1932) কাদের মধ্যে স্বাক্ষরিত হয়?",
+                    "options": [
+                        "গান্ধিজি ও জিন্না",
+                        "নেহরু ও আম্বেদকর",
+                        "গান্ধিজি ও ড. বি. আর. আম্বেদকর",
+                        "গান্ধিজি ও লর্ড আরউইন"
+                    ],
+                    "ans": 2
+                },
+                {
+                    "q": "এলাহাবাদের চুক্তিতে (1765) ইস্ট ইন্ডিয়া কোম্পানি কার কাছ থেকে বাংলা, বিহার ও ওড়িশার দেওয়ানি লাভ করে?",
+                    "options": [
+                        "সিরাজউদ্দৌলা",
+                        "দ্বিতীয় শাহ আলম",
+                        "মীর কাশিম",
+                        "সুজা-উদ-দৌলা"
+                    ],
+                    "ans": 1
+                },
+                {
+                    "q": "'মনসবদারি প্রথা' কে প্রবর্তন করেন?",
+                    "options": [
+                        "বাবর",
+                        "শেরশাহ",
+                        "জাহাঙ্গির",
+                        "আকবর"
+                    ],
+                    "ans": 3
+                },
+                {
+                    "q": "বায়ুচাপ মাপার যন্ত্র কোনটি?",
+                    "options": [
+                        "হাইগ্রোমিটার",
+                        "থার্মোমিটার",
+                        "ব্যারোমিটার",
+                        "অ্যানিমোমিটার"
+                    ],
+                    "ans": 2
+                },
+                {
+                    "q": "ক্যাবিনেট মিশন কোন সালে ভারতে আসে?",
+                    "options": [
+                        "1942",
+                        "1945",
+                        "1946",
+                        "1947"
+                    ],
+                    "ans": 2
+                },
+                {
+                    "q": "ভারতের জাতীয় প্রতীক কোনটি থেকে নেওয়া হয়েছে?",
+                    "options": [
+                        "সাঁচির সিংহশীর্ষ",
+                        "রামপুরবার ষাঁড়-শীর্ষ",
+                        "লৌরিয়া নন্দনগড় স্তম্ভ",
+                        "সারনাথের সিংহশীর্ষ"
+                    ],
+                    "ans": 3
+                },
+                {
+                    "q": "20তম এশিয়ান গেমস (2026) কোথায় অনুষ্ঠিত হয়েছে?",
+                    "options": [
+                        "হ্যাংঝৌ, চিন",
+                        "দোহা, কাতার",
+                        "রিয়াধ, সৌদি আরব",
+                        "আইচি-নাগোয়া, জাপান"
+                    ],
+                    "ans": 3
+                },
+                {
+                    "q": "কোন ভিটামিনের অভাবে স্কার্ভি রোগ হয়?",
+                    "options": [
+                        "ভিটামিন C",
+                        "ভিটামিন A",
+                        "ভিটামিন D",
+                        "ভিটামিন K"
+                    ],
+                    "ans": 0
+                },
+                {
+                    "q": "পশ্চিমবঙ্গের নিচের কোন জেলায় সবচেয়ে বেশি তামাক উৎপন্ন হয়?",
+                    "options": [
+                        "বীরভূম",
+                        "বর্ধমান",
+                        "কোচবিহার",
+                        "উত্তর 24 পরগনা"
+                    ],
+                    "ans": 2
+                },
+                {
+                    "q": "বিশ্বের বৃহত্তম দ্বীপ কোনটি?",
+                    "options": [
+                        "গ্রিনল্যান্ড",
+                        "অস্ট্রেলিয়া",
+                        "নিউ গিনি",
+                        "বোর্নিও"
+                    ],
+                    "ans": 0
+                },
+                {
+                    "q": "'বৈত বন্দনা' কোন রাজ্যে পালিত হয়?",
+                    "options": [
+                        "ওড়িশা",
+                        "পশ্চিমবঙ্গ",
+                        "অসম",
+                        "মেঘালয়"
+                    ],
+                    "ans": 0
+                },
+                {
+                    "q": "কানহা জাতীয় উদ্যান কোথায় অবস্থিত?",
+                    "options": [
+                        "ছত্তিশগড়",
+                        "মহারাষ্ট্র",
+                        "ঝাড়খণ্ড",
+                        "মধ্যপ্রদেশ"
+                    ],
+                    "ans": 3
+                },
+                {
+                    "q": "ভারতীয় ন্যায় সংহিতাসহ তিনটি নতুন ফৌজদারি আইন কবে থেকে কার্যকর হয়েছে?",
+                    "options": [
+                        "1 জুলাই 2024",
+                        "1 জানুয়ারি 2024",
+                        "24 জুন 2024",
+                        "1 এপ্রিল 2024"
+                    ],
+                    "ans": 0
+                },
+                {
+                    "q": "'মোনালিসা' কোন সংগ্রহশালায় রাখা আছে?",
+                    "options": [
+                        "ব্রিটিশ মিউজিয়াম",
+                        "ল্যুভর মিউজিয়াম",
+                        "মেট্রোপলিটন মিউজিয়াম অফ আর্ট",
+                        "উফিজি গ্যালারি"
+                    ],
+                    "ans": 1
+                },
+                {
+                    "q": "শূন্য মাধ্যমে আলোর বেগ প্রায় কত?",
+                    "options": [
+                        "3 × 10⁶ মি./সে.",
+                        "3 × 10⁸ মি./সে.",
+                        "3 × 10¹⁰ মি./সে.",
+                        "3 × 10⁵ মি./সে."
+                    ],
+                    "ans": 1
+                },
+                {
+                    "q": "নরওয়ে চেস সুপার টুর্নামেন্ট, 2024 কে জিতেছেন?",
+                    "options": [
+                        "ফাবিয়ানো কারুয়ানা",
+                        "হিকারু নাকামুরা",
+                        "গুকেশ দোম্মারাজু",
+                        "ম্যাগনাস কার্লসেন"
+                    ],
+                    "ans": 3
+                },
+                {
+                    "q": "সংবিধানের কোন অংশে পঞ্চায়েত সংক্রান্ত বিধান আছে?",
+                    "options": [
+                        "অষ্টম অংশ",
+                        "নবম অংশ",
+                        "নবম-ক অংশ",
+                        "দশম অংশ"
+                    ],
+                    "ans": 1
+                },
+                {
+                    "q": "মূল মধ্যরেখা (0° দ্রাঘিমা) কোন স্থান দিয়ে গেছে?",
+                    "options": [
+                        "প্যারিস",
+                        "গ্রিনিচ",
+                        "রোম",
+                        "নিউ ইয়র্ক"
+                    ],
+                    "ans": 1
+                },
+                {
+                    "q": "ভারতে কোন ব্যাংককে 'ব্যাংকের ব্যাংক' বলা হয়?",
+                    "options": [
+                        "স্টেট ব্যাংক অফ ইন্ডিয়া",
+                        "নাবার্ড (NABARD)",
+                        "রিজার্ভ ব্যাংক অফ ইন্ডিয়া",
+                        "পাঞ্জাব ন্যাশনাল ব্যাংক"
+                    ],
+                    "ans": 2
+                },
+                {
+                    "q": "ভারতের রাষ্ট্রপতি কোন নির্বাচকমণ্ডলী দ্বারা নির্বাচিত হন?",
+                    "options": [
+                        "সংসদের দুই কক্ষের সব সদস্য",
+                        "শুধুমাত্র লোকসভার সদস্য",
+                        "শুধুমাত্র রাজ্য বিধানসভার নির্বাচিত সদস্য",
+                        "সংসদের দুই কক্ষের নির্বাচিত সদস্য এবং রাজ্য বিধানসভার (দিল্লি ও পুদুচেরিসহ) নির্বাচিত সদস্য"
+                    ],
+                    "ans": 3
+                },
+                {
+                    "q": "ভারতে আর্থিক বছর কোন সময়কাল?",
+                    "options": [
+                        "1 জানুয়ারি থেকে 31 ডিসেম্বর",
+                        "1 এপ্রিল থেকে 31 মার্চ",
+                        "1 জুলাই থেকে 30 জুন",
+                        "1 অক্টোবর থেকে 30 সেপ্টেম্বর"
+                    ],
+                    "ans": 1
+                },
+                {
+                    "q": "নিচের কোনটি প্রত্যক্ষ কর?",
+                    "options": [
+                        "পণ্য ও পরিষেবা কর (GST)",
+                        "আমদানি শুল্ক",
+                        "আয়কর",
+                        "আবগারি শুল্ক"
+                    ],
+                    "ans": 2
+                },
+                {
+                    "q": "ভারতের বৃহত্তম অন্তর্দেশীয় লবণাক্ত হ্রদ সম্বর কোথায় অবস্থিত?",
+                    "options": [
+                        "গুজরাট",
+                        "হরিয়ানা",
+                        "মধ্যপ্রদেশ",
+                        "রাজস্থান"
+                    ],
+                    "ans": 3
+                },
+                {
+                    "q": "SEBI (সিকিউরিটিজ অ্যান্ড এক্সচেঞ্জ বোর্ড অফ ইন্ডিয়া) মূলত কী নিয়ন্ত্রণ করে?",
+                    "options": [
+                        "ব্যাংকিং ক্ষেত্র",
+                        "বিমা ক্ষেত্র",
+                        "শেয়ার (মূলধনী) বাজার",
+                        "বৈদেশিক মুদ্রা বাজার"
+                    ],
+                    "ans": 2
+                },
+                {
+                    "q": "পিঁপড়ে বা মৌমাছির হুলে কোন অ্যাসিড থাকে?",
+                    "options": [
+                        "ফরমিক অ্যাসিড",
+                        "অ্যাসেটিক অ্যাসিড",
+                        "সাইট্রিক অ্যাসিড",
+                        "ল্যাকটিক অ্যাসিড"
+                    ],
+                    "ans": 0
+                },
+                {
+                    "q": "কম্পাঙ্কের SI একক হল—",
+                    "options": [
+                        "হার্জ",
+                        "ওয়াট",
+                        "জুল",
+                        "প্যাসকেল"
+                    ],
+                    "ans": 0
+                },
+                {
+                    "q": "বিশ্বের বৃহত্তম উষ্ণ মরুভূমি কোনটি?",
+                    "options": [
+                        "থর",
+                        "গোবি",
+                        "কালাহারি",
+                        "সাহারা"
+                    ],
+                    "ans": 3
+                },
+                {
+                    "q": "জুড ফেলিক্স কোন খেলার বিখ্যাত খেলোয়াড়?",
+                    "options": [
+                        "ভলিবল",
+                        "টেনিস",
+                        "হকি",
+                        "ফুটবল"
+                    ],
+                    "ans": 2
+                },
+                {
+                    "q": "লোহার গ্যালভানাইজেশনে কোন ধাতুর প্রলেপ দেওয়া হয়?",
+                    "options": [
+                        "টিন",
+                        "তামা",
+                        "দস্তা (জিঙ্ক)",
+                        "ক্রোমিয়াম"
+                    ],
+                    "ans": 2
+                },
+                {
+                    "q": "নিম্ন আদালতকে এক্তিয়ারের বাইরে কাজ করা থেকে বিরত রাখতে উচ্চতর আদালত কোন লেখ (রিট) জারি করে?",
+                    "options": [
+                        "প্রহিবিশন (নিষেধ)",
+                        "ম্যান্ডামাস",
+                        "কো-ওয়ারেন্টো",
+                        "হেবিয়াস কর্পাস"
+                    ],
+                    "ans": 0
+                },
+                {
+                    "q": "তথ্যের অধিকার (RTI) আইন কোন সালে পাস হয়?",
+                    "options": [
+                        "2002",
+                        "2005",
+                        "2009",
+                        "2013"
+                    ],
+                    "ans": 1
+                },
+                {
+                    "q": "হরপ্পা সভ্যতার কোন কেন্দ্রে চষা জমির প্রমাণ পাওয়া গেছে?",
+                    "options": [
+                        "কালিবঙ্গান",
+                        "লোথাল",
+                        "ধোলাবীরা",
+                        "বনাওয়ালি"
+                    ],
+                    "ans": 0
+                },
+                {
+                    "q": "কাকে 'জ্যামিতির জনক' বলা হয়?",
+                    "options": [
+                        "অ্যারিস্টটল",
+                        "ইউক্লিড",
+                        "পিথাগোরাস",
+                        "আর্কিমিডিস"
+                    ],
+                    "ans": 1
+                }
+            ]
+        }
+    ],
+    "pdfNotes": []
+};
 </script>
 
 <script>
@@ -1022,5 +1533,140 @@
     renderAll();
 </script>
 
-</body>
-</html>
+
+
+<script async="" src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="32c096dc-12a9-424d-88db-2ebfc00a8a46" data-app-host="app.netlify.com" data-account-tier="free"></script>
+<iframe id="nl-badge-frame" title="Powered by Netlify" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;style&gt;
+    :root{--nl-vw:980px;--nl-vh:1729px}
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+    body{display:flex;align-items:flex-end;justify-content:flex-end;height:100vh;
+      padding:8px 18px 18px 8px;
+      font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.5;color:#f4f9f9;-webkit-font-smoothing:antialiased}
+    .nl-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:10px;width:max-content;max-width:calc(var(--nl-vw,100vw) - 26px)}
+    button{font-family:inherit;cursor:pointer}
+    :focus-visible{outline:2px solid #32e6e2;outline-offset:2px;border-radius:6px}
+    .nl-icon-btn{position:relative;flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid transparent;background:transparent;color:#d5e3e6;transition:background .15s ease,color .15s ease}
+    .nl-icon-btn:hover{background:rgba(255,255,255,0.08);color:#f4f9f9}
+    .nl-tap::after{content:&quot;&quot;;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+      width:max(100%,44px);height:max(100%,44px)}
+    @keyframes nl-rise{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+    @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
+  
+      .nl-card{position:relative;display:none;width:min(340px,calc(var(--nl-vw,100vw) - 26px));max-height:calc(var(--nl-vh,100vh) - 84px);overflow-y:auto;background:linear-gradient(180deg,#132832 0%,#0e1e25 100%);border:1px solid rgba(255,255,255,0.09);border-radius:18px;padding:18px;transform-origin:bottom right;animation:nl-rise .3s cubic-bezier(.34,1.4,.4,1) both}
+      .nl-card.open{display:block}
+      .nl-card-close{position:absolute;top:10px;right:10px}
+      .nl-card h2{margin:0;padding-right:30px;font-size:16px;font-weight:750;letter-spacing:-0.015em;line-height:1.35}
+      .nl-card h2 em{font-style:normal;background:linear-gradient(90deg,#32e6e2,#4d7cfe,#9a6bff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+      .nl-card p{margin:8px 0 0;font-size:12.5px;color:#d5e3e6}
+      .nl-prompt{position:relative;margin-top:14px;background:#10222b;border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:10px 12px;transition:border-color .15s ease,box-shadow .15s ease}
+      .nl-prompt:focus-within{border-color:#05bdba;box-shadow:0 0 0 3px rgba(5,189,186,0.18)}
+      .nl-prompt textarea{display:block;width:100%;height:38px;resize:none;border:0;outline:none;background:transparent;color:#f4f9f9;font:inherit;font-size:13px;line-height:19px;padding:0 28px 0 0}
+      .nl-prompt textarea::placeholder{color:#a9bdc2}
+      .nl-send{position:absolute;right:9px;bottom:9px;width:24px;height:24px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:#05bdba;color:#02191b;transition:background .15s ease}
+      .nl-send:hover{background:#32e6e2}
+      @media (pointer: coarse){
+        .nl-prompt textarea{font-size:16px;line-height:21px;height:42px}
+      }
+      .nl-or{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:10.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#a9bdc2}
+      .nl-or::before,.nl-or::after{content:&quot;&quot;;flex:1;height:1px;background:rgba(255,255,255,0.09)}
+      .nl-drop{display:flex;align-items:center;justify-content:space-between;gap:6px;text-decoration:none;background:#1b3a45;border:1px solid rgba(255,255,255,0.09);border-radius:10px;padding:10px 12px;font-size:13px;font-weight:600;color:#cfe0e3;transition:background .15s ease,color .15s ease,border-color .15s ease}
+      .nl-drop:hover{background:#224753;color:#f4f9f9;border-color:rgba(50,230,226,0.3)}
+      .nl-drop .nl-arrow{transition:transform .18s cubic-bezier(.34,1.4,.4,1)}
+      .nl-drop:hover .nl-arrow{transform:translateX(3px)}
+      .nl-badge{display:flex;align-items:center;gap:9px;white-space:nowrap;border:1px solid rgba(255,255,255,0.09);background:linear-gradient(180deg,#142b34,#0e1e25);color:#f4f9f9;border-radius:999px;padding:9px 14px 9px 11px;font-size:13px;font-weight:600;letter-spacing:0.01em;transition:border-color .2s ease}
+      .nl-badge:hover{border-color:rgba(50,230,226,0.26)}
+      .nl-hide{display:block;width:100%;margin-top:10px;border:0;background:transparent;color:#a9bdc2;font-size:11.5px;font-weight:600;padding:4px;border-radius:8px;transition:color .15s ease}
+      .nl-hide:hover{color:#d5e3e6;text-decoration:underline}
+      .nl-badge-label{color:#d5e3e6;font-weight:500}
+      .nl-badge-brand{font-weight:750}
+    &lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+      &lt;div class=&quot;nl-wrap&quot;&gt;
+        &lt;section class=&quot;nl-card&quot; id=&quot;nl-card&quot; aria-label=&quot;Build your own site on Netlify&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;nl-icon-btn nl-tap nl-card-close&quot; id=&quot;nl-card-close&quot; aria-label=&quot;Close&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.9&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4.5 4.5 11.5 11.5M11.5 4.5 4.5 11.5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+          &lt;h2&gt;&lt;em&gt;Build your own site with Netlify&lt;/em&gt;&lt;/h2&gt;
+          &lt;p&gt;Describe what you want, and an AI agent designs, builds and deploys it in minutes.&lt;/p&gt;
+          &lt;form class=&quot;nl-prompt&quot; action=&quot;https://app.netlify.com/start&quot; method=&quot;get&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;
+            &lt;textarea name=&quot;prompt&quot; rows=&quot;2&quot; required maxlength=&quot;300&quot; autocomplete=&quot;off&quot;
+                      enterkeyhint=&quot;go&quot;
+                      placeholder=&quot;A shop for my handmade surfboards&amp;hellip;&quot;
+                      aria-label=&quot;Describe the site you want to build&quot;&gt;&lt;/textarea&gt;
+            &lt;button type=&quot;submit&quot; class=&quot;nl-send nl-tap&quot; aria-label=&quot;Build this site&quot;&gt;&lt;svg width=&quot;13&quot; height=&quot;13&quot; viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 12.75v-9.5M3.9 7.35 8 3.25l4.1 4.1&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+            &lt;input type=&quot;hidden&quot; name=&quot;utm_source&quot; value=&quot;netlify_badge&quot;&gt;
+            &lt;input type=&quot;hidden&quot; name=&quot;utm_campaign&quot; value=&quot;loops&quot;&gt;
+            &lt;input type=&quot;hidden&quot; name=&quot;utm_medium&quot; value=&quot;owned&quot;&gt;
+            &lt;input type=&quot;hidden&quot; name=&quot;utm_content&quot; value=&quot;prompt&quot;&gt;
+            &lt;input type=&quot;hidden&quot; name=&quot;utm_id&quot; value=&quot;32c096dc-12a9-424d-88db-2ebfc00a8a46&quot;&gt;
+            
+          &lt;/form&gt;
+          &lt;div class=&quot;nl-or&quot;&gt;&lt;span&gt;or&lt;/span&gt;&lt;/div&gt;
+          &lt;a class=&quot;nl-drop&quot; href=&quot;https://app.netlify.com/drop?utm_source=netlify_badge&amp;utm_campaign=loops&amp;utm_medium=owned&amp;utm_content=drop&amp;utm_id=32c096dc-12a9-424d-88db-2ebfc00a8a46&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;
+            &lt;span&gt;Drop a site you already have&lt;/span&gt;&lt;span class=&quot;nl-arrow&quot; aria-hidden=&quot;true&quot;&gt;&amp;rarr;&lt;/span&gt;
+          &lt;/a&gt;
+          
+        &lt;/section&gt;
+        &lt;button type=&quot;button&quot; class=&quot;nl-badge&quot; id=&quot;nl-badge&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;nl-card&quot;
+                aria-label=&quot;Powered by Netlify — build your own site&quot;&gt;
+          &lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;-45.625 -47.625 456.25 456.25&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;path fill-rule=&quot;evenodd&quot; clip-rule=&quot;evenodd&quot; d=&quot;M122.608 207.222V298.975C122.608 301.415 123.574 303.775 125.317 305.518L177.467 357.668C181.06 361.261 186.932 361.261 190.525 357.668L232.675 315.519C236.268 311.926 236.268 306.053 232.675 302.434L133.119 202.878C129.231 198.99 122.608 201.726 122.608 207.222Z&quot; fill=&quot;white&quot;/&gt;
+    &lt;path fill-rule=&quot;evenodd&quot; clip-rule=&quot;evenodd&quot; d=&quot;M232.675 44.8449L190.525 2.69468C186.932 -0.898228 181.06 -0.898228 177.467 2.69468L125.317 54.846C123.574 56.5889 122.608 58.922 122.608 61.362V153.115C122.608 158.584 129.231 161.346 133.119 157.459L232.675 57.9031C236.268 54.3101 236.268 48.4385 232.675 44.8187V44.8449Z&quot; fill=&quot;white&quot;/&gt;
+    &lt;path fill-rule=&quot;evenodd&quot; clip-rule=&quot;evenodd&quot; d=&quot;M307.482 126.543L151.056 174.243C145.238 176.012 145.238 184.243 151.056 186.013L307.482 233.713C310.726 234.705 314.319 233.82 316.706 231.407L361.483 186.629C365.076 183.036 365.076 177.165 361.483 173.545L316.706 128.767C314.292 126.354 310.753 125.469 307.482 126.462V126.515V126.543Z&quot; fill=&quot;white&quot;/&gt;
+    &lt;path d=&quot;M48.6878 131.481L6.52195 173.647C2.91992 177.249 2.91992 183.089 6.52195 186.691L48.6883 228.857C52.2903 232.459 58.1302 232.459 61.7322 228.857L103.898 186.691C107.5 183.089 107.5 177.249 103.898 173.647L61.7317 131.481C58.1297 127.879 52.2899 127.879 48.6878 131.481Z&quot; fill=&quot;white&quot;/&gt;&lt;/svg&gt;
+          &lt;span&gt;&lt;span class=&quot;nl-badge-label&quot;&gt;Powered by&lt;/span&gt; &lt;span class=&quot;nl-badge-brand&quot;&gt;Netlify&lt;/span&gt;&lt;/span&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+      &lt;script&gt;
+        
+    function nlSend(){
+      var wrap=document.querySelector('.nl-wrap'),boxes=[];
+      for(var i=0;i&lt;wrap.children.length;i++){
+        var c=wrap.children[i];
+        if(!c.offsetWidth||!c.offsetHeight)continue;
+        boxes.push({x:c.offsetLeft-wrap.offsetLeft+8,
+                    y:c.offsetTop-wrap.offsetTop+8,
+                    w:c.offsetWidth,h:c.offsetHeight});
+      }
+      parent.postMessage({nlHud:'resize',
+        width:wrap.offsetWidth+26,
+        height:wrap.offsetHeight+26,
+        boxes:boxes},'*');
+    }
+    function nlSendSoon(){requestAnimationFrame(nlSend);}
+    window.addEventListener('load',nlSend);
+    window.addEventListener('message',function(e){
+      if(e.source!==parent||!e.data||e.data.nlHud!=='viewport')return;
+      var s=document.documentElement.style;
+      s.setProperty('--nl-vw',e.data.w+'px');
+      s.setProperty('--nl-vh',e.data.h+'px');
+      document.documentElement.classList.toggle('nl-narrow',e.data.w&lt;600);
+      nlSendSoon();
+    });
+    var nlCoarse=window.matchMedia('(pointer: coarse)').matches;
+    function nlSubmit(form){
+      if(form.requestSubmit)return form.requestSubmit();
+      if(form.checkValidity&amp;&amp;!form.checkValidity())
+        return form.reportValidity&amp;&amp;form.reportValidity();
+      form.submit();
+    }
+  
+        var badge=document.getElementById('nl-badge'),card=document.getElementById('nl-card'),
+            box=card.querySelector('textarea');
+        function setOpen(open){
+          card.classList.toggle('open',open);
+          badge.setAttribute('aria-expanded',open?'true':'false');
+          nlSendSoon();
+          if(open&amp;&amp;!nlCoarse)box.focus();
+        }
+        box.addEventListener('keydown',function(e){
+          if(e.key==='Enter'&amp;&amp;!e.shiftKey){e.preventDefault();nlSubmit(box.form);}
+        });
+        badge.addEventListener('click',function(){setOpen(!card.classList.contains('open'));});
+        document.getElementById('nl-card-close').addEventListener('click',function(){setOpen(false);badge.focus();});
+        document.addEventListener('keydown',function(e){
+          if(e.key==='Escape'&amp;&amp;card.classList.contains('open')){setOpen(false);badge.focus();}
+        });
+        card.addEventListener('click',function(e){
+          if(e.target.closest('#nl-hide'))parent.postMessage({nlHud:'state',value:'hidden'},'*');
+        });
+      &lt;/script&gt;
+    &lt;/body&gt;&lt;/html&gt;" style="position: fixed; bottom: 0px; right: 0px; border: 0px; margin: 0px; padding: 0px; background: transparent; color-scheme: dark; z-index: 2147483645; width: 192px; height: 64px; clip-path: path(&quot;M 3 3 H 179 V 51 H 3 Z&quot;);" data-nl-ready="1"></iframe></body></html>
