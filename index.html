@@ -1,11 +1,9 @@
 <!DOCTYPE html>
-<html lang="bn"><head>
+<html lang="bn">
+<head>
     <meta charset="UTF-8">
-<!-- This site is hosted on Netlify. Anyone can build and deploy a site
-     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=32c096dc-12a9-424d-88db-2ebfc00a8a46
-     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crack Competitive Bangla | Pranab Gope</title>
+    <title>Crack Competitive Bangla - Paid Batch & Mock Test | Pranab Gope</title>
     <style>
         :root {
             --blue-dark: #0f2952;
@@ -14,6 +12,8 @@
             --green-dark: #15803d;
             --green: #16a34a;
             --green-light: #dcfce7;
+            --gold: #d97706;
+            --gold-light: #fef3c7;
             --white: #ffffff;
             --bg: #f4f7fb;
             --text: #0f172a;
@@ -65,9 +65,9 @@
         }
 
         .logo-badge {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
             background: var(--white);
             color: var(--blue-dark);
             font-weight: 800;
@@ -75,8 +75,16 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-            border: 2px solid var(--green);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            border: 2.5px solid var(--green);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .logo-badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .brand-title {
@@ -94,6 +102,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            flex-wrap: wrap;
         }
 
         .btn-wa {
@@ -108,6 +117,12 @@
             align-items: center;
             gap: 6px;
             box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-wa:hover {
+            background: #1ebe5d;
         }
 
         .btn-admin-toggle {
@@ -119,10 +134,6 @@
             font-size: 0.82rem;
             font-weight: 700;
             cursor: pointer;
-        }
-
-        .btn-admin-toggle:hover {
-            background: rgba(255, 255, 255, 0.28);
         }
 
         /* Hero Banner */
@@ -155,7 +166,7 @@
         .hero-text p {
             font-size: 0.92rem;
             color: var(--muted);
-            max-width: 600px;
+            max-width: 580px;
         }
 
         .educator-pill {
@@ -169,7 +180,14 @@
             font-weight: 700;
         }
 
-        /* Main Tabs */
+        .hero-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 220px;
+        }
+
+        /* Main Container */
         .main-container {
             max-width: 960px;
             margin: 18px auto;
@@ -224,7 +242,7 @@
             display: block;
         }
 
-        /* Cards & Lists */
+        /* Cards */
         .card {
             background: var(--white);
             border-radius: 12px;
@@ -243,14 +261,32 @@
         }
 
         .item-info h3 {
-            font-size: 1.02rem;
+            font-size: 1.04rem;
             color: var(--blue-dark);
-            margin-bottom: 3px;
+            margin-bottom: 4px;
         }
 
         .item-info p {
-            font-size: 0.84rem;
+            font-size: 0.85rem;
             color: var(--muted);
+        }
+
+        .item-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .price-tag {
+            display: inline-block;
+            background: var(--gold-light);
+            color: var(--gold);
+            font-weight: 800;
+            font-size: 0.82rem;
+            padding: 3px 10px;
+            border-radius: 6px;
+            margin-bottom: 6px;
         }
 
         .btn-green {
@@ -264,11 +300,10 @@
             cursor: pointer;
             text-decoration: none;
             display: inline-block;
+            text-align: center;
         }
 
-        .btn-green:hover {
-            background: var(--green-dark);
-        }
+        .btn-green:hover { background: var(--green-dark); }
 
         .btn-blue {
             background: var(--blue);
@@ -281,6 +316,27 @@
             cursor: pointer;
             text-decoration: none;
             display: inline-block;
+            text-align: center;
+        }
+
+        .btn-share-wa {
+            background: #e8fdf0;
+            color: #128c7e;
+            border: 1.5px solid #25D366;
+            padding: 8px 13px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-share-wa:hover {
+            background: #25D366;
+            color: var(--white);
         }
 
         .btn-danger {
@@ -292,7 +348,6 @@
             font-size: 0.8rem;
             font-weight: 700;
             cursor: pointer;
-            margin-left: 6px;
         }
 
         .empty-state {
@@ -368,7 +423,7 @@
             flex-shrink: 0;
         }
 
-        /* Admin Panel Modal & Box */
+        /* Modals */
         .modal-backdrop {
             display: none;
             position: fixed;
@@ -415,6 +470,7 @@
             resize: vertical;
         }
 
+        /* Admin Dashboard */
         #admin-dashboard {
             display: none;
             background: #f0fdf4;
@@ -431,6 +487,8 @@
             margin-bottom: 14px;
             padding-bottom: 10px;
             border-bottom: 1px solid #bbf7d0;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .admin-grid {
@@ -467,15 +525,15 @@
 <header>
     <div class="nav-container">
         <div class="brand">
-            <div class="logo-badge">CCB</div>
+            <div class="logo-badge" id="brand-logo-box">CCB</div>
             <div>
                 <div class="brand-title">Crack Competitive Bangla</div>
-                <div class="brand-sub">WBCS • WBP • PSC • WB TET Study Portal</div>
+                <div class="brand-sub">Paid Mock Test &amp; Special Exam Batch</div>
             </div>
         </div>
         <div class="nav-actions">
-            <a href="https://wa.me/919832990058?text=Hello%20Pranab%20Sir,%20Crack%20Competitive%20Bangla%20website%20theke%20message%20korchi." target="_blank" class="btn-wa">
-                💬 WhatsApp: 9832990058
+            <a id="nav-free-group-btn" href="https://chat.whatsapp.com/L2mYtmRWmxyGqzaWfG3wPI?s=cl&p=a&mlu=4&ilr=4&iam=2" target="_blank" class="btn-wa">
+                👥 Free WhatsApp Group
             </a>
             <button class="btn-admin-toggle" id="admin-nav-btn" onclick="openAdminAuth()">🔒 Admin</button>
         </div>
@@ -485,13 +543,16 @@
 <section class="hero">
     <div class="hero-box">
         <div class="hero-text">
-            <h1>প্রতিযোগিতামূলক পরীক্ষার সেরা প্রস্তুতি এখন এক জায়গায়</h1>
-            <p>ঘরে বসেই ফ্রি অনলাইন মক টেস্ট দাও, তাৎক্ষণিক রেজাল্ট ও নেগেটিভ মার্কিং যাচাই করো এবং বিষয়ভিত্তিক PDF স্টাডি নোটস ডাউনলোড করো।</p>
+            <h1>Paid Mock Test Series &amp; Special Exam Batch</h1>
+            <p>সঠিক প্রস্তুতির জন্য প্রিমিয়াম মক টেস্ট সিরিজ ও স্পেশাল ব্যাচে ভর্তি হও। পেমেন্ট করার পর তোমার দেওয়া Access Code দিয়ে যেকোনো সময় পরীক্ষা দাও।</p>
             <span class="educator-pill">👨‍🏫 পরিচালনায়: Pranab Gope</span>
         </div>
-        <div>
-            <a href="https://wa.me/919832990058?text=Sir,%20ami%20WhatsApp%20group-e%20join%20hote%20chai." target="_blank" class="btn-green">
-                📲 WhatsApp গ্রুপে যুক্ত হও
+        <div class="hero-btns">
+            <a href="https://wa.me/919832990058?text=Sir,%20ami%20Paid%20Batch-e%20admission%20nite%20chai." target="_blank" class="btn-green">
+                💳 Paid Batch-এ ভর্তি হও
+            </a>
+            <a id="hero-free-group-btn" href="https://chat.whatsapp.com/L2mYtmRWmxyGqzaWfG3wPI?s=cl&p=a&mlu=4&ilr=4&iam=2" target="_blank" class="btn-blue">
+                📲 Free WhatsApp Group-এ যুক্ত হও
             </a>
         </div>
     </div>
@@ -499,97 +560,115 @@
 
 <div class="main-container">
 
-    <!-- ================= ADMIN CONTROL PANEL (শুধুমাত্র পাসওয়ার্ড দিলে খুলবে) ================= -->
-    <div id="admin-dashboard" style="display: none;">
+    <!-- ================= ADMIN CONTROL PANEL (শুধুমাত্র Pranab Gope-এর জন্য) ================= -->
+    <div id="admin-dashboard">
         <div class="admin-header">
             <div>
                 <h2 style="color: var(--green-dark); font-size: 1.15rem;">🛠️ Admin Control Panel (Pranab Gope)</h2>
-                <p style="font-size: 0.82rem; color: var(--muted);">এখান থেকে নতুন Mock Test, PDF Notes ও Notice আপলোড বা ডিলিট করো।</p>
+                <p style="font-size: 0.82rem; color: var(--muted);">এখান থেকে Paid Batch, Paid Mock Test, Access Code, Free Group Link এবং নিজের লোগো ছবি আপলোড বা পরিবর্তন করো।</p>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button class="btn-blue" onclick="exportUpdatedWebsite()" title="সব স্টুডেন্টদের জন্য লাইভ সাইটে আপডেট করতে এটি ডাউনলোড করে Netlify-এ আপলোড করো">💾 Save &amp; Download Updated Site</button>
+                <button class="btn-blue" onclick="exportUpdatedWebsite()">💾 Save &amp; Download Updated Site</button>
                 <button class="btn-danger" onclick="logoutAdmin()">Logout</button>
             </div>
         </div>
 
         <div class="admin-grid">
-            <!-- Upload New Mock Test -->
+            <!-- Add Paid Mock Test -->
             <div class="admin-subcard">
-                <h3 style="color: var(--blue-dark); font-size: 1rem; margin-bottom: 10px;">📝 নতুন Mock Test আপলোড করো</h3>
+                <h3 style="color: var(--blue-dark); font-size: 1rem; margin-bottom: 10px;">📝 নতুন Paid Mock Test আপলোড করো</h3>
                 <div class="form-group">
                     <label>মক টেস্টের নাম (Title):</label>
-                    <input type="text" id="new-test-title" class="form-control" placeholder="যেমন: GK Special Mock Test - Set 01">
+                    <input type="text" id="new-test-title" class="form-control" placeholder="যেমন: GK Special Paid Mock Test - Set 01">
+                </div>
+                <div class="form-group">
+                    <label>ব্যাচ ট্যাগ / ফি (যেমন: Paid Batch / ₹49):</label>
+                    <input type="text" id="new-test-badge" class="form-control" value="Paid Batch Only">
                 </div>
                 <div class="form-group">
                     <label>সময় (মিনিট) ও নেগেটিভ মার্কিং:</label>
                     <div style="display:flex; gap:8px;">
-                        <input type="number" id="new-test-time" class="form-control" value="20" placeholder="মিনিট">
+                        <input type="number" id="new-test-time" class="form-control" value="30" placeholder="মিনিট">
                         <input type="number" step="0.05" id="new-test-neg" class="form-control" value="0.25" placeholder="নেগেটিভ (0.25)">
                     </div>
                 </div>
                 <div class="form-group">
                     <label>প্রশ্ন ও উত্তর (নিচের ফরম্যাটে পেস্ট করো):</label>
-                    <textarea id="new-test-raw" class="form-control" placeholder="প্রশ্ন | অপশন A | অপশন B | অপশন C | অপশন D | সঠিক অপশন (A/B/C/D)
-
-উদাহরণ:
-ডেঙ্গি জ্বর কোন মশার কামড়ে হয়? | অ্যানোফিলিস | কিউলেক্স | এডিস | মাছি | C
-ভারতের বর্তমান রাষ্ট্রপতি কে? | দ্রৌপদী মুর্মু | রামনাথ কোবিন্দ | জগদীপ ধনখড় | কেউ নন | A"></textarea>
+                    <textarea id="new-test-raw" class="form-control" placeholder="প্রশ্ন | অপশন A | অপশন B | অপশন C | অপশন D | সঠিক অপশন (A/B/C/D)&#10;&#10;উদাহরণ:&#10;ডেঙ্গি জ্বর কোন মশার কামড়ে হয়? | অ্যানোফিলিস | কিউলেক্স | এডিস | মাছি | C"></textarea>
                 </div>
-                <button class="btn-green" style="width:100%;" onclick="addNewMockTest()">➕ Mock Test পাবলিশ করো</button>
+                <button class="btn-green" style="width:100%;" onclick="addNewMockTest()">➕ Paid Mock Test পাবলিশ করো</button>
             </div>
 
-            <!-- Upload PDF & Settings -->
+            <!-- Add Paid Batch & Settings -->
             <div class="admin-subcard">
-                <h3 style="color: var(--blue-dark); font-size: 1rem; margin-bottom: 10px;">📚 নতুন PDF Notes / E-book যোগ করো</h3>
+                <h3 style="color: var(--blue-dark); font-size: 1rem; margin-bottom: 10px;">💳 নতুন Paid Batch / Course যোগ করো</h3>
                 <div class="form-group">
-                    <label>PDF নোটসের নাম:</label>
-                    <input type="text" id="new-pdf-title" class="form-control" placeholder="যেমন: সংবিধান সম্পূর্ণ নোটস PDF">
+                    <label>ব্যাচের নাম:</label>
+                    <input type="text" id="new-batch-title" class="form-control" placeholder="যেমন: WBP & KP Special Mock Test Batch">
                 </div>
                 <div class="form-group">
-                    <label>বিবরণ / বিষয়:</label>
-                    <input type="text" id="new-pdf-desc" class="form-control" placeholder="যেমন: WBCS ও PSC-র জন্য বাছাই করা নোটস">
+                    <label>কোর্স ফি (₹) ও মেয়াদ:</label>
+                    <input type="text" id="new-batch-price" class="form-control" placeholder="যেমন: ₹99 (৬ মাস মেয়াদ | ৩০টি ফুল মক টেস্ট)">
                 </div>
                 <div class="form-group">
-                    <label>Google Drive বা ডাউনলোড লিংক:</label>
-                    <input type="url" id="new-pdf-link" class="form-control" placeholder="https://drive.google.com/...">
+                    <label>ব্যাচের বিবরণ:</label>
+                    <input type="text" id="new-batch-desc" class="form-control" placeholder="যেমন: প্রতিটি টেস্টের PDF ও উত্তরপত্রসহ">
                 </div>
-                <button class="btn-blue" style="width:100%; margin-bottom: 16px;" onclick="addNewPdfNote()">➕ PDF যোগ করো</button>
+                <div class="form-group">
+                    <label>Payment Link (Getvik / ownstreet বা UPI লিংক - না থাকলে ফাঁকা রাখো):</label>
+                    <input type="url" id="new-batch-link" class="form-control" placeholder="https://getvik.com/...">
+                </div>
+                <button class="btn-blue" style="width:100%; margin-bottom: 14px;" onclick="addNewBatch()">➕ Paid Batch পাবলিশ করো</button>
 
                 <hr style="border:0; border-top:1px solid #e2e8f0; margin:12px 0;">
 
-                <h3 style="color: var(--blue-dark); font-size: 0.95rem; margin-bottom: 8px;">⚙️ Notice &amp; Password পরিবর্তন</h3>
+                <h3 style="color: var(--blue-dark); font-size: 0.95rem; margin-bottom: 8px;">⚙️ Access Code, Group Link, ছবি ও পাসওয়ার্ড</h3>
                 <div class="form-group">
-                    <label>নোটিশ বোর্ড টেক্সট:</label>
+                    <label>🔑 স্টুডেন্টদের Paid Mock Test Access Code:</label>
+                    <input type="text" id="edit-access-code" class="form-control" placeholder="যেমন: CCB2026">
+                </div>
+                <div class="form-group">
+                    <label>👥 Free WhatsApp Group Link:</label>
+                    <input type="url" id="edit-free-group" class="form-control" placeholder="https://chat.whatsapp.com/...">
+                </div>
+                <div class="form-group">
+                    <label>🖼️ তোমার ছবির Direct Link (Logo-র জায়গায় দেখাতে):</label>
+                    <input type="url" id="edit-logo-url" class="form-control" placeholder="https://i.ibb.co/... (imgbb.com থেকে লিংক দিন)">
+                </div>
+                <div class="form-group">
+                    <label>📢 নোটিশ বোর্ড টেক্সট:</label>
                     <input type="text" id="edit-notice-input" class="form-control">
                 </div>
                 <div class="form-group">
-                    <label>নতুন Admin পাসওয়ার্ড (পরিবর্তন করতে চাইলে):</label>
+                    <label>🔒 নতুন Admin পাসওয়ার্ড (বদলাতে চাইলে):</label>
                     <input type="password" id="edit-admin-pass" class="form-control" placeholder="নতুন পাসওয়ার্ড লিখুন">
                 </div>
-                <button class="btn-green" style="width:100%;" onclick="saveGeneralSettings()">✅ Settings সেভ করো</button>
+                <button class="btn-green" style="width:100%;" onclick="saveGeneralSettings()">✅ সব Settings সেভ করো</button>
             </div>
         </div>
     </div>
 
     <!-- Notice Strip -->
-    <div class="notice-strip" id="site-notice">📢 নোটিশ: নিয়মিত ফ্রি মক টেস্ট ও স্টাডি নোটস পেতে আমাদের সাথে যুক্ত থাকো।</div>
+    <div class="notice-strip" id="site-notice">
+        📢 <strong>নোটিশ:</strong> Paid Batch-এ ভর্তি হওয়া স্টুডেন্টরা WhatsApp-এ প্রাপ্ত Access Code দিয়ে সব মক টেস্ট দিতে পারবে।
+    </div>
 
     <!-- Navigation Tabs -->
     <div class="tabs-bar">
-        <button class="tab-btn active" onclick="switchTab('mock', this)">📝 Mock Tests</button>
-        <button class="tab-btn" onclick="switchTab('notes', this)">📚 PDF Notes</button>
-        <button class="tab-btn" onclick="switchTab('about', this)">👨‍🏫 About &amp; Contact</button>
+        <button class="tab-btn active" onclick="switchTab('mock', this)">🔒 Paid Mock Tests</button>
+        <button class="tab-btn" onclick="switchTab('batches', this)">💳 Paid Batches</button>
+        <button class="tab-btn" onclick="switchTab('about', this)">👨‍🏫 Admission &amp; Group</button>
     </div>
 
-    <!-- ================= TAB 1: MOCK TESTS ================= -->
+    <!-- ================= TAB 1: PAID MOCK TESTS ================= -->
     <div id="panel-mock" class="section-panel active">
-        <div id="mock-list-container" style="display: block;"></div>
+        <div id="mock-list-container"></div>
 
         <!-- Active Quiz Screen -->
         <div id="quiz-play-area" style="display:none;">
             <div class="quiz-top">
-                <span id="active-quiz-name">Mock Test</span>
-                <span id="active-quiz-timer">⏱️ 20:00</span>
+                <span id="active-quiz-name">Paid Mock Test</span>
+                <span id="active-quiz-timer">⏱️ 30:00</span>
                 <button class="btn-blue" style="padding:5px 10px; font-size:0.8rem;" onclick="closeQuiz()">⬅️ ফিরে যাও</button>
             </div>
             <div id="quiz-score-card" class="card" style="display:none; text-align:center; border:2px solid var(--green); background:var(--green-light);"></div>
@@ -598,36 +677,63 @@
         </div>
     </div>
 
-    <!-- ================= TAB 2: PDF NOTES ================= -->
-    <div id="panel-notes" class="section-panel">
-        <div id="pdf-list-container"></div>
+    <!-- ================= TAB 2: PAID BATCHES ================= -->
+    <div id="panel-batches" class="section-panel">
+        <div id="batches-list-container"></div>
     </div>
 
-    <!-- ================= TAB 3: ABOUT & CONTACT ================= -->
+    <!-- ================= TAB 3: ADMISSION & GROUP ================= -->
     <div id="panel-about" class="section-panel">
         <div class="card">
-            <h2 style="color: var(--blue-dark); margin-bottom: 8px;">Crack Competitive Bangla সম্পর্কে</h2>
+            <h2 style="color: var(--blue-dark); margin-bottom: 8px;">কীভাবে Paid Batch ও Mock Test-এ যুক্ত হবে?</h2>
             <p style="color: var(--text); font-size: 0.95rem; margin-bottom: 12px;">
-                স্বাগতম! আমি <strong>Pranab Gope</strong>। পশ্চিমবঙ্গের সমস্ত প্রতিযোগিতামূলক পরীক্ষার (WBCS, WBPSC, WBP, KP, WB Primary TET, Rail, SSC) ছাত্রছাত্রীদের সহজ বাংলায় মানসম্মত স্টাডি নোটস ও অনলাইন মক টেস্ট পৌঁছে দেওয়ার লক্ষ্যেই <strong>Crack Competitive Bangla</strong>-র পথচলা।
+                স্বাগতম! আমি <strong>Pranab Gope</strong>। <strong>Crack Competitive Bangla</strong>-এর স্পেশাল পেইড মক টেস্ট ব্যাচে যুক্ত হওয়ার নিয়ম:
             </p>
-            <div style="background: var(--blue-light); padding: 14px; border-radius: 10px; margin-bottom: 14px;">
-                <p style="font-weight: 700; color: var(--blue-dark); margin-bottom: 4px;">📞 সরাসরি যোগাযোগ ও WhatsApp:</p>
-                <p style="font-size: 0.92rem;">যেকোনো নোটস, মক টেস্ট বা পরীক্ষার বিষয়ে সাহায্যের জন্য সরাসরি মেসেজ করো: <strong>9832990058</strong></p>
+            <div style="background: var(--blue-light); padding: 14px; border-radius: 10px; margin-bottom: 14px; font-size: 0.92rem;">
+                <p style="margin-bottom: 6px;"><strong>ধাপ ১:</strong> <strong>Paid Batches</strong> ট্যাব থেকে তোমার পছন্দের ব্যাচটি বেছে নিয়ে পেমেন্ট করো অথবা সরাসরি WhatsApp-এ যোগাযোগ করো।</p>
+                <p style="margin-bottom: 6px;"><strong>ধাপ ২:</strong> পেমেন্টের স্ক্রিনশট <strong>9832990058</strong> নম্বরে WhatsApp করলে তোমাকে একটি গোপন <strong>Access Code</strong> দেওয়া হবে।</p>
+                <p><strong>ধাপ ৩:</strong> <strong>Paid Mock Tests</strong> ট্যাবে গিয়ে ওই Access Code দিলেই সব মক টেস্ট আনলক হয়ে যাবে।</p>
             </div>
-            <a href="https://wa.me/919832990058?text=Hello%20Pranab%20Sir!" target="_blank" class="btn-green">
-                💬 WhatsApp-এ মেসেজ পাঠাও
-            </a>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <a href="https://wa.me/919832990058?text=Hello%20Pranab%20Sir,%20ami%20Paid%20Batch%20access%20code%20nite%20chai." target="_blank" class="btn-green">
+                    💬 WhatsApp-এ যোগাযোগ করো (9832990058)
+                </a>
+                <a id="about-free-group-btn" href="https://chat.whatsapp.com/L2mYtmRWmxyGqzaWfG3wPI?s=cl&p=a&mlu=4&ilr=4&iam=2" target="_blank" class="btn-blue">
+                    👥 Free WhatsApp Group-এ জয়েন করো
+                </a>
+            </div>
         </div>
     </div>
 
 </div>
 
 <footer>
-    © 2026 <strong>Crack Competitive Bangla</strong> | Created &amp; Managed by <strong>Pranab Gope</strong>
+    © 2026 <strong>Crack Competitive Bangla</strong> | Created &amp; Managed by <strong>Pranab Gope</strong><br>
+    <div style="margin-top:6px;">
+        <a id="footer-free-group-btn" href="https://chat.whatsapp.com/L2mYtmRWmxyGqzaWfG3wPI?s=cl&p=a&mlu=4&ilr=4&iam=2" target="_blank" style="color:var(--green-dark); font-weight:700; text-decoration:none;">📲 Join Our Free Study WhatsApp Group</a>
+    </div>
 </footer>
 
+<!-- Student Access Code Modal -->
+<div class="modal-backdrop" id="student-access-modal">
+    <div class="modal-box" style="border-top-color: var(--green);">
+        <h3 style="color: var(--blue-dark); margin-bottom: 6px;">🔑 Paid Batch Access Code</h3>
+        <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;">এই মক টেস্টটি শুধুমাত্র পেইড ব্যাচের স্টুডেন্টদের জন্য। WhatsApp-এ প্রাপ্ত Access Code লিখুন:</p>
+        <div class="form-group">
+            <input type="text" id="student-code-input" class="form-control" placeholder="Access Code দিন" onkeydown="if(event.key==='Enter') verifyStudentAccess()">
+        </div>
+        <div style="display:flex; gap:8px; justify-content:space-between; align-items:center; margin-top:14px; flex-wrap:wrap;">
+            <a href="https://wa.me/919832990058?text=Sir,%20amar%20Paid%20Mock%20Test%20Access%20Code%20lagbe." target="_blank" style="font-size:0.82rem; color:var(--green-dark); font-weight:700;">Code নেই? WhatsApp করো</a>
+            <div style="display:flex; gap:8px;">
+                <button class="btn-danger" style="padding:9px 14px;" onclick="closeStudentModal()">বাতিল</button>
+                <button class="btn-green" onclick="verifyStudentAccess()">Unlock &amp; Start</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Admin Login Modal -->
-<div class="modal-backdrop" id="admin-login-modal" style="display: none;">
+<div class="modal-backdrop" id="admin-login-modal">
     <div class="modal-box">
         <h3 style="color: var(--blue-dark); margin-bottom: 6px;">🔒 Admin Login</h3>
         <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 14px;">শুধুমাত্র ওয়েবসাইট অ্যাডমিন (Pranab Gope) লগইন করতে পারবেন।</p>
@@ -636,7 +742,7 @@
             <input type="password" id="admin-pass-input" class="form-control" placeholder="পাসওয়ার্ড দিন (ডিফল্ট: pranab123)" onkeydown="if(event.key==='Enter') verifyAdminLogin()">
         </div>
         <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:14px;">
-            <button class="btn-danger" style="margin:0; padding:9px 14px;" onclick="closeAdminAuth()">বাতিল</button>
+            <button class="btn-danger" style="padding:9px 14px;" onclick="closeAdminAuth()">বাতিল</button>
             <button class="btn-green" onclick="verifyAdminLogin()">Login</button>
         </div>
     </div>
@@ -644,524 +750,25 @@
 
 <script id="site-data-script">
     let SITE_CONFIG = {
-    "adminPassword": "Pranab@610",
-    "noticeText": "📢 নোটিশ: নিয়মিত ফ্রি মক টেস্ট ও স্টাডি নোটস পেতে আমাদের সাথে যুক্ত থাকো।",
-    "mockTests": [
-        {
-            "title": "Clerkship Gk Mock Test - 1",
-            "timeMins": 30,
-            "negMark": 0.25,
-            "questions": [
-                {
-                    "q": "ডেঙ্গি জ্বর কোন বাহকের মাধ্যমে ছড়ায়?",
-                    "options": [
-                        "অ্যানোফিলিস মশা",
-                        "কিউলেক্স মশা",
-                        "এডিস মশা",
-                        "মাছি"
-                    ],
-                    "ans": 2
-                },
-                {
-                    "q": "জাতক কী?",
-                    "options": [
-                        "রাম ও সীতার কাহিনি",
-                        "পশুপাখি নিয়ে লেখা কবিতা",
-                        "বুদ্ধের পূর্বজন্মের কাহিনি",
-                        "জৈনদের ধর্মগ্রন্থ"
-                    ],
-                    "ans": 2
-                },
-                {
-                    "q": "LPG (তরলীকৃত পেট্রোলিয়াম গ্যাস)-এর প্রধান উপাদান কী?",
-                    "options": [
-                        "মিথেন ও ইথেন",
-                        "হাইড্রোজেন ও অক্সিজেন",
-                        "কার্বন মনোক্সাইড ও হাইড্রোজেন",
-                        "বিউটেন ও প্রোপেন"
-                    ],
-                    "ans": 3
-                },
-                {
-                    "q": "যোগ জলপ্রপাত (গেরসোপ্পা) কোন নদী সৃষ্টি করেছে?",
-                    "options": [
-                        "কাবেরী",
-                        "তুঙ্গভদ্রা",
-                        "কৃষ্ণা",
-                        "শরাবতী"
-                    ],
-                    "ans": 3
-                },
-                {
-                    "q": "সংবিধানের কোন তফসিলে স্বীকৃত ভাষাগুলির তালিকা আছে?",
-                    "options": [
-                        "সপ্তম তফসিল",
-                        "অষ্টম তফসিল",
-                        "নবম তফসিল",
-                        "দশম তফসিল"
-                    ],
-                    "ans": 1
-                },
-                {
-                    "q": "কুষাণ রাজা কনিষ্কের রাজধানী ছিল—",
-                    "options": [
-                        "পাটলিপুত্র",
-                        "পুরুষপুর",
-                        "তক্ষশিলা",
-                        "উজ্জয়িনী"
-                    ],
-                    "ans": 1
-                },
-                {
-                    "q": "কোন হরমোনকে 'জরুরি অবস্থার হরমোন' বা 'লড়াই বা পলায়নের হরমোন' বলা হয়?",
-                    "options": [
-                        "অ্যাড্রিনালিন",
-                        "ইনসুলিন",
-                        "থাইরক্সিন",
-                        "ইস্ট্রোজেন"
-                    ],
-                    "ans": 0
-                },
-                {
-                    "q": "ভারতের রাষ্ট্রপতি হওয়ার ন্যূনতম বয়স কত?",
-                    "options": [
-                        "25 বছর",
-                        "30 বছর",
-                        "35 বছর",
-                        "40 বছর"
-                    ],
-                    "ans": 2
-                },
-                {
-                    "q": "'কুচিপুড়ি' কোন রাজ্যের ধ্রুপদী নৃত্য?",
-                    "options": [
-                        "তামিলনাড়ু",
-                        "কর্ণাটক",
-                        "ওড়িশা",
-                        "অন্ধ্রপ্রদেশ"
-                    ],
-                    "ans": 3
-                },
-                {
-                    "q": "গণপরিষদ কবে ভারতের সংবিধান গ্রহণ করে?",
-                    "options": [
-                        "15 আগস্ট 1947",
-                        "26 নভেম্বর 1949",
-                        "26 জানুয়ারি 1950",
-                        "24 জানুয়ারি 1950"
-                    ],
-                    "ans": 1
-                },
-                {
-                    "q": "নিচের কোনটি মানবদেহের দীর্ঘতম কোশ?",
-                    "options": [
-                        "স্নায়ুকোশ",
-                        "অস্থিকোশ",
-                        "পেশিকোশ",
-                        "রক্তকণিকা"
-                    ],
-                    "ans": 0
-                },
-                {
-                    "q": "মানবদেহের ক্ষুদ্রতম অস্থি কোনটি?",
-                    "options": [
-                        "ফিমার (ঊর্বস্থি)",
-                        "স্টেপিস (রেকাব)",
-                        "ইনকাস (নেহাই)",
-                        "ম্যালিয়াস (মুগুর)"
-                    ],
-                    "ans": 1
-                },
-                {
-                    "q": "ভারতের কোনো রাজ্যের প্রথম মহিলা মুখ্যমন্ত্রী কে ছিলেন?",
-                    "options": [
-                        "সুচেতা কৃপালনী",
-                        "নন্দিনী শতপথী",
-                        "জয়ললিতা",
-                        "মমতা বন্দ্যোপাধ্যায়"
-                    ],
-                    "ans": 0
-                },
-                {
-                    "q": "'দ্য স্টারি নাইট' ছবিটি কে এঁকেছেন?",
-                    "options": [
-                        "পাবলো পিকাসো",
-                        "ভিনসেন্ট ভ্যান গঘ",
-                        "ক্লদ মোনে",
-                        "সালভাদর দালি"
-                    ],
-                    "ans": 1
-                },
-                {
-                    "q": "কোনারকের সূর্যমন্দির কে নির্মাণ করেন?",
-                    "options": [
-                        "অনন্তবর্মন চোড়গঙ্গ",
-                        "খারবেল",
-                        "রাজরাজ চোল",
-                        "প্রথম নরসিংহদেব"
-                    ],
-                    "ans": 3
-                },
-                {
-                    "q": "ভারতীয় রেলের সহায়ক সংস্থা IRCTC-চালিত প্রথম 'বেসরকারি' ট্রেনের নাম কী?",
-                    "options": [
-                        "তেজস এক্সপ্রেস",
-                        "স্বর্ণ শতাব্দী",
-                        "গতিমান এক্সপ্রেস",
-                        "দুরন্ত এক্সপ্রেস"
-                    ],
-                    "ans": 0
-                },
-                {
-                    "q": "2026 সালে শান্তিতে নোবেল পুরস্কার কে পেয়েছেন?",
-                    "options": [
-                        "মারিয়া কোরিনা মাচাদো",
-                        "নিহন হিদানকিও",
-                        "নবী পিল্লাই",
-                        "নার্গিস মোহাম্মদি"
-                    ],
-                    "ans": 2
-                },
-                {
-                    "q": "'পুনা চুক্তি' (1932) কাদের মধ্যে স্বাক্ষরিত হয়?",
-                    "options": [
-                        "গান্ধিজি ও জিন্না",
-                        "নেহরু ও আম্বেদকর",
-                        "গান্ধিজি ও ড. বি. আর. আম্বেদকর",
-                        "গান্ধিজি ও লর্ড আরউইন"
-                    ],
-                    "ans": 2
-                },
-                {
-                    "q": "এলাহাবাদের চুক্তিতে (1765) ইস্ট ইন্ডিয়া কোম্পানি কার কাছ থেকে বাংলা, বিহার ও ওড়িশার দেওয়ানি লাভ করে?",
-                    "options": [
-                        "সিরাজউদ্দৌলা",
-                        "দ্বিতীয় শাহ আলম",
-                        "মীর কাশিম",
-                        "সুজা-উদ-দৌলা"
-                    ],
-                    "ans": 1
-                },
-                {
-                    "q": "'মনসবদারি প্রথা' কে প্রবর্তন করেন?",
-                    "options": [
-                        "বাবর",
-                        "শেরশাহ",
-                        "জাহাঙ্গির",
-                        "আকবর"
-                    ],
-                    "ans": 3
-                },
-                {
-                    "q": "বায়ুচাপ মাপার যন্ত্র কোনটি?",
-                    "options": [
-                        "হাইগ্রোমিটার",
-                        "থার্মোমিটার",
-                        "ব্যারোমিটার",
-                        "অ্যানিমোমিটার"
-                    ],
-                    "ans": 2
-                },
-                {
-                    "q": "ক্যাবিনেট মিশন কোন সালে ভারতে আসে?",
-                    "options": [
-                        "1942",
-                        "1945",
-                        "1946",
-                        "1947"
-                    ],
-                    "ans": 2
-                },
-                {
-                    "q": "ভারতের জাতীয় প্রতীক কোনটি থেকে নেওয়া হয়েছে?",
-                    "options": [
-                        "সাঁচির সিংহশীর্ষ",
-                        "রামপুরবার ষাঁড়-শীর্ষ",
-                        "লৌরিয়া নন্দনগড় স্তম্ভ",
-                        "সারনাথের সিংহশীর্ষ"
-                    ],
-                    "ans": 3
-                },
-                {
-                    "q": "20তম এশিয়ান গেমস (2026) কোথায় অনুষ্ঠিত হয়েছে?",
-                    "options": [
-                        "হ্যাংঝৌ, চিন",
-                        "দোহা, কাতার",
-                        "রিয়াধ, সৌদি আরব",
-                        "আইচি-নাগোয়া, জাপান"
-                    ],
-                    "ans": 3
-                },
-                {
-                    "q": "কোন ভিটামিনের অভাবে স্কার্ভি রোগ হয়?",
-                    "options": [
-                        "ভিটামিন C",
-                        "ভিটামিন A",
-                        "ভিটামিন D",
-                        "ভিটামিন K"
-                    ],
-                    "ans": 0
-                },
-                {
-                    "q": "পশ্চিমবঙ্গের নিচের কোন জেলায় সবচেয়ে বেশি তামাক উৎপন্ন হয়?",
-                    "options": [
-                        "বীরভূম",
-                        "বর্ধমান",
-                        "কোচবিহার",
-                        "উত্তর 24 পরগনা"
-                    ],
-                    "ans": 2
-                },
-                {
-                    "q": "বিশ্বের বৃহত্তম দ্বীপ কোনটি?",
-                    "options": [
-                        "গ্রিনল্যান্ড",
-                        "অস্ট্রেলিয়া",
-                        "নিউ গিনি",
-                        "বোর্নিও"
-                    ],
-                    "ans": 0
-                },
-                {
-                    "q": "'বৈত বন্দনা' কোন রাজ্যে পালিত হয়?",
-                    "options": [
-                        "ওড়িশা",
-                        "পশ্চিমবঙ্গ",
-                        "অসম",
-                        "মেঘালয়"
-                    ],
-                    "ans": 0
-                },
-                {
-                    "q": "কানহা জাতীয় উদ্যান কোথায় অবস্থিত?",
-                    "options": [
-                        "ছত্তিশগড়",
-                        "মহারাষ্ট্র",
-                        "ঝাড়খণ্ড",
-                        "মধ্যপ্রদেশ"
-                    ],
-                    "ans": 3
-                },
-                {
-                    "q": "ভারতীয় ন্যায় সংহিতাসহ তিনটি নতুন ফৌজদারি আইন কবে থেকে কার্যকর হয়েছে?",
-                    "options": [
-                        "1 জুলাই 2024",
-                        "1 জানুয়ারি 2024",
-                        "24 জুন 2024",
-                        "1 এপ্রিল 2024"
-                    ],
-                    "ans": 0
-                },
-                {
-                    "q": "'মোনালিসা' কোন সংগ্রহশালায় রাখা আছে?",
-                    "options": [
-                        "ব্রিটিশ মিউজিয়াম",
-                        "ল্যুভর মিউজিয়াম",
-                        "মেট্রোপলিটন মিউজিয়াম অফ আর্ট",
-                        "উফিজি গ্যালারি"
-                    ],
-                    "ans": 1
-                },
-                {
-                    "q": "শূন্য মাধ্যমে আলোর বেগ প্রায় কত?",
-                    "options": [
-                        "3 × 10⁶ মি./সে.",
-                        "3 × 10⁸ মি./সে.",
-                        "3 × 10¹⁰ মি./সে.",
-                        "3 × 10⁵ মি./সে."
-                    ],
-                    "ans": 1
-                },
-                {
-                    "q": "নরওয়ে চেস সুপার টুর্নামেন্ট, 2024 কে জিতেছেন?",
-                    "options": [
-                        "ফাবিয়ানো কারুয়ানা",
-                        "হিকারু নাকামুরা",
-                        "গুকেশ দোম্মারাজু",
-                        "ম্যাগনাস কার্লসেন"
-                    ],
-                    "ans": 3
-                },
-                {
-                    "q": "সংবিধানের কোন অংশে পঞ্চায়েত সংক্রান্ত বিধান আছে?",
-                    "options": [
-                        "অষ্টম অংশ",
-                        "নবম অংশ",
-                        "নবম-ক অংশ",
-                        "দশম অংশ"
-                    ],
-                    "ans": 1
-                },
-                {
-                    "q": "মূল মধ্যরেখা (0° দ্রাঘিমা) কোন স্থান দিয়ে গেছে?",
-                    "options": [
-                        "প্যারিস",
-                        "গ্রিনিচ",
-                        "রোম",
-                        "নিউ ইয়র্ক"
-                    ],
-                    "ans": 1
-                },
-                {
-                    "q": "ভারতে কোন ব্যাংককে 'ব্যাংকের ব্যাংক' বলা হয়?",
-                    "options": [
-                        "স্টেট ব্যাংক অফ ইন্ডিয়া",
-                        "নাবার্ড (NABARD)",
-                        "রিজার্ভ ব্যাংক অফ ইন্ডিয়া",
-                        "পাঞ্জাব ন্যাশনাল ব্যাংক"
-                    ],
-                    "ans": 2
-                },
-                {
-                    "q": "ভারতের রাষ্ট্রপতি কোন নির্বাচকমণ্ডলী দ্বারা নির্বাচিত হন?",
-                    "options": [
-                        "সংসদের দুই কক্ষের সব সদস্য",
-                        "শুধুমাত্র লোকসভার সদস্য",
-                        "শুধুমাত্র রাজ্য বিধানসভার নির্বাচিত সদস্য",
-                        "সংসদের দুই কক্ষের নির্বাচিত সদস্য এবং রাজ্য বিধানসভার (দিল্লি ও পুদুচেরিসহ) নির্বাচিত সদস্য"
-                    ],
-                    "ans": 3
-                },
-                {
-                    "q": "ভারতে আর্থিক বছর কোন সময়কাল?",
-                    "options": [
-                        "1 জানুয়ারি থেকে 31 ডিসেম্বর",
-                        "1 এপ্রিল থেকে 31 মার্চ",
-                        "1 জুলাই থেকে 30 জুন",
-                        "1 অক্টোবর থেকে 30 সেপ্টেম্বর"
-                    ],
-                    "ans": 1
-                },
-                {
-                    "q": "নিচের কোনটি প্রত্যক্ষ কর?",
-                    "options": [
-                        "পণ্য ও পরিষেবা কর (GST)",
-                        "আমদানি শুল্ক",
-                        "আয়কর",
-                        "আবগারি শুল্ক"
-                    ],
-                    "ans": 2
-                },
-                {
-                    "q": "ভারতের বৃহত্তম অন্তর্দেশীয় লবণাক্ত হ্রদ সম্বর কোথায় অবস্থিত?",
-                    "options": [
-                        "গুজরাট",
-                        "হরিয়ানা",
-                        "মধ্যপ্রদেশ",
-                        "রাজস্থান"
-                    ],
-                    "ans": 3
-                },
-                {
-                    "q": "SEBI (সিকিউরিটিজ অ্যান্ড এক্সচেঞ্জ বোর্ড অফ ইন্ডিয়া) মূলত কী নিয়ন্ত্রণ করে?",
-                    "options": [
-                        "ব্যাংকিং ক্ষেত্র",
-                        "বিমা ক্ষেত্র",
-                        "শেয়ার (মূলধনী) বাজার",
-                        "বৈদেশিক মুদ্রা বাজার"
-                    ],
-                    "ans": 2
-                },
-                {
-                    "q": "পিঁপড়ে বা মৌমাছির হুলে কোন অ্যাসিড থাকে?",
-                    "options": [
-                        "ফরমিক অ্যাসিড",
-                        "অ্যাসেটিক অ্যাসিড",
-                        "সাইট্রিক অ্যাসিড",
-                        "ল্যাকটিক অ্যাসিড"
-                    ],
-                    "ans": 0
-                },
-                {
-                    "q": "কম্পাঙ্কের SI একক হল—",
-                    "options": [
-                        "হার্জ",
-                        "ওয়াট",
-                        "জুল",
-                        "প্যাসকেল"
-                    ],
-                    "ans": 0
-                },
-                {
-                    "q": "বিশ্বের বৃহত্তম উষ্ণ মরুভূমি কোনটি?",
-                    "options": [
-                        "থর",
-                        "গোবি",
-                        "কালাহারি",
-                        "সাহারা"
-                    ],
-                    "ans": 3
-                },
-                {
-                    "q": "জুড ফেলিক্স কোন খেলার বিখ্যাত খেলোয়াড়?",
-                    "options": [
-                        "ভলিবল",
-                        "টেনিস",
-                        "হকি",
-                        "ফুটবল"
-                    ],
-                    "ans": 2
-                },
-                {
-                    "q": "লোহার গ্যালভানাইজেশনে কোন ধাতুর প্রলেপ দেওয়া হয়?",
-                    "options": [
-                        "টিন",
-                        "তামা",
-                        "দস্তা (জিঙ্ক)",
-                        "ক্রোমিয়াম"
-                    ],
-                    "ans": 2
-                },
-                {
-                    "q": "নিম্ন আদালতকে এক্তিয়ারের বাইরে কাজ করা থেকে বিরত রাখতে উচ্চতর আদালত কোন লেখ (রিট) জারি করে?",
-                    "options": [
-                        "প্রহিবিশন (নিষেধ)",
-                        "ম্যান্ডামাস",
-                        "কো-ওয়ারেন্টো",
-                        "হেবিয়াস কর্পাস"
-                    ],
-                    "ans": 0
-                },
-                {
-                    "q": "তথ্যের অধিকার (RTI) আইন কোন সালে পাস হয়?",
-                    "options": [
-                        "2002",
-                        "2005",
-                        "2009",
-                        "2013"
-                    ],
-                    "ans": 1
-                },
-                {
-                    "q": "হরপ্পা সভ্যতার কোন কেন্দ্রে চষা জমির প্রমাণ পাওয়া গেছে?",
-                    "options": [
-                        "কালিবঙ্গান",
-                        "লোথাল",
-                        "ধোলাবীরা",
-                        "বনাওয়ালি"
-                    ],
-                    "ans": 0
-                },
-                {
-                    "q": "কাকে 'জ্যামিতির জনক' বলা হয়?",
-                    "options": [
-                        "অ্যারিস্টটল",
-                        "ইউক্লিড",
-                        "পিথাগোরাস",
-                        "আর্কিমিডিস"
-                    ],
-                    "ans": 1
-                }
-            ]
-        }
-    ],
-    "pdfNotes": []
-};
+        adminPassword: "pranab123",
+        studentAccessCode: "CCB2026",
+        freeGroupLink: "https://chat.whatsapp.com/L2mYtmRWmxyGqzaWfG3wPI?s=cl&p=a&mlu=4&ilr=4&iam=2",
+        logoUrl: "",
+        noticeText: "📢 নোটিশ: Paid Batch-এ ভর্তি হওয়া স্টুডেন্টরা WhatsApp-এ প্রাপ্ত Access Code দিয়ে সব মক টেস্ট দিতে পারবে।",
+        mockTests: [],
+        paidBatches: [
+            {
+                title: "WBCS / PSC / WBP Special Paid Mock Test Batch",
+                price: "₹99 (সম্পূর্ণ ব্যাচ)",
+                desc: "গুরুত্বপূর্ণ বাছাই করা প্রশ্নোত্তর, নেগেটিভ মার্কিং প্র্যাকটিস ও তাৎক্ষণিক রেজাল্ট।",
+                link: "https://wa.me/919832990058?text=Sir,%20ami%20₹99%20Paid%20Mock%20Test%20Batch-e%20join%20hote%20chai."
+            }
+        ]
+    };
 </script>
 
 <script>
-    // Load saved local changes if admin tested locally
-    const savedLocal = localStorage.getItem("ccb_site_data_v1");
+    const savedLocal = localStorage.getItem("ccb_paid_site_v2");
     if (savedLocal) {
         try {
             const parsed = JSON.parse(savedLocal);
@@ -1170,6 +777,8 @@
     }
 
     let isAdminLoggedIn = false;
+    let isStudentUnlocked = sessionStorage.getItem("ccb_student_unlocked") === "true";
+    let pendingTestIndex = null;
     let activeQuiz = null;
     let userSelections = [];
     let quizFinished = false;
@@ -1177,14 +786,31 @@
     let secondsLeft = 0;
 
     function saveLocalState() {
-        localStorage.setItem("ccb_site_data_v1", JSON.stringify(SITE_CONFIG));
+        localStorage.setItem("ccb_paid_site_v2", JSON.stringify(SITE_CONFIG));
     }
 
     function renderAll() {
+        const logoBox = document.getElementById("brand-logo-box");
+        if (SITE_CONFIG.logoUrl && SITE_CONFIG.logoUrl.trim() !== "") {
+            logoBox.innerHTML = `<img src="${SITE_CONFIG.logoUrl}" alt="Pranab Gope">`;
+        } else {
+            logoBox.innerText = "CCB";
+        }
+
+        const groupUrl = SITE_CONFIG.freeGroupLink || "https://chat.whatsapp.com/L2mYtmRWmxyGqzaWfG3wPI?s=cl&p=a&mlu=4&ilr=4&iam=2";
+        document.getElementById("nav-free-group-btn").href = groupUrl;
+        document.getElementById("hero-free-group-btn").href = groupUrl;
+        document.getElementById("about-free-group-btn").href = groupUrl;
+        document.getElementById("footer-free-group-btn").href = groupUrl;
+
         document.getElementById("site-notice").innerHTML = SITE_CONFIG.noticeText;
         document.getElementById("edit-notice-input").value = SITE_CONFIG.noticeText;
+        document.getElementById("edit-access-code").value = SITE_CONFIG.studentAccessCode || "CCB2026";
+        document.getElementById("edit-free-group").value = groupUrl;
+        document.getElementById("edit-logo-url").value = SITE_CONFIG.logoUrl || "";
+
         renderMockTestsList();
-        renderPdfNotesList();
+        renderBatchesList();
     }
 
     function switchTab(tab, btn) {
@@ -1194,7 +820,25 @@
         btn.classList.add("active");
     }
 
-    // ================= MOCK TESTS RENDER & PLAY =================
+    // ================= SHARE MOCK TEST ON WHATSAPP =================
+    function shareTestOnWhatsApp(index) {
+        const test = SITE_CONFIG.mockTests[index];
+        const siteUrl = window.location.origin + window.location.pathname;
+        const shareText = `📢 *Crack Competitive Bangla - Paid Mock Test*
+
+📝 *${test.title}*
+❓ মোট প্রশ্ন: ${test.questions.length}টি | ⏱️ সময়: ${test.timeMins} মিনিট | ➖ নেগেটিভ: -${test.negMark}
+
+🔗 পরীক্ষা দেওয়ার লিংক:
+${siteUrl}
+
+📲 ফ্রি স্টাডি গ্রুপে যুক্ত হও:
+${SITE_CONFIG.freeGroupLink}`;
+        const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
+        window.open(waUrl, "_blank");
+    }
+
+    // ================= PAID MOCK TESTS =================
     function renderMockTestsList() {
         const container = document.getElementById("mock-list-container");
         container.innerHTML = "";
@@ -1202,8 +846,8 @@
         if (SITE_CONFIG.mockTests.length === 0) {
             container.innerHTML = `
                 <div class="empty-state">
-                    <h3 style="color:var(--blue-dark); margin-bottom:6px;">📝 এখনো কোনো Mock Test আপলোড করা হয়নি</h3>
-                    <p style="font-size:0.88rem;">খুব শীঘ্রই নতুন মক টেস্ট যুক্ত হবে। অ্যাডমিন হলে উপরের <strong>Admin</strong> বাটনে লগইন করে প্রশ্ন আপলোড করুন।</p>
+                    <h3 style="color:var(--blue-dark); margin-bottom:6px;">🔒 এখনো কোনো Paid Mock Test আপলোড করা হয়নি</h3>
+                    <p style="font-size:0.88rem;">অ্যাডমিন (Pranab Gope) উপরের <strong>Admin</strong> বাটনে লগইন করে নতুন Paid Mock Test আপলোড করুন।</p>
                 </div>
             `;
             return;
@@ -1213,13 +857,16 @@
             const card = document.createElement("div");
             card.className = "card item-row";
             const delBtn = isAdminLoggedIn ? `<button class="btn-danger" onclick="deleteMockTest(${index})">🗑️ Delete</button>` : "";
+            const lockIcon = (isAdminLoggedIn || isStudentUnlocked) ? "🔓" : "🔒";
             card.innerHTML = `
                 <div class="item-info">
+                    <span class="price-tag">${lockIcon} ${test.badge || "Paid Batch"}</span>
                     <h3>${test.title}</h3>
                     <p>মোট প্রশ্ন: ${test.questions.length}টি | সময়: ${test.timeMins} মিনিট | নেগেটিভ মার্কিং: -${test.negMark}</p>
                 </div>
-                <div>
-                    <button class="btn-green" onclick="startQuiz(${index})">▶ পরীক্ষা দাও</button>
+                <div class="item-actions">
+                    <button class="btn-green" onclick="requestQuizStart(${index})">▶ পরীক্ষা দাও</button>
+                    <button class="btn-share-wa" onclick="shareTestOnWhatsApp(${index})">📲 Share on WhatsApp</button>
                     ${delBtn}
                 </div>
             `;
@@ -1227,11 +874,41 @@
         });
     }
 
+    function requestQuizStart(index) {
+        if (isAdminLoggedIn || isStudentUnlocked) {
+            startQuiz(index);
+            return;
+        }
+        pendingTestIndex = index;
+        document.getElementById("student-access-modal").style.display = "flex";
+        document.getElementById("student-code-input").value = "";
+        document.getElementById("student-code-input").focus();
+    }
+
+    function closeStudentModal() {
+        document.getElementById("student-access-modal").style.display = "none";
+        pendingTestIndex = null;
+    }
+
+    function verifyStudentAccess() {
+        const code = document.getElementById("student-code-input").value.trim();
+        if (code === SITE_CONFIG.studentAccessCode) {
+            isStudentUnlocked = true;
+            sessionStorage.setItem("ccb_student_unlocked", "true");
+            const idx = pendingTestIndex;
+            closeStudentModal();
+            renderMockTestsList();
+            if (idx !== null) startQuiz(idx);
+        } else {
+            alert("❌ ভুল Access Code! পেমেন্ট করার পর WhatsApp-এ (9832990058) সঠিক কোডটি সংগ্রহ করুন।");
+        }
+    }
+
     function startQuiz(index) {
         activeQuiz = SITE_CONFIG.mockTests[index];
         userSelections = new Array(activeQuiz.questions.length).fill(null);
         quizFinished = false;
-        secondsLeft = (activeQuiz.timeMins || 20) * 60;
+        secondsLeft = (activeQuiz.timeMins || 30) * 60;
 
         document.getElementById("mock-list-container").style.display = "none";
         document.getElementById("quiz-play-area").style.display = "block";
@@ -1318,13 +995,18 @@
         const neg = parseFloat(activeQuiz.negMark) || 0;
         const score = (right * 1) - (wrong * neg);
         const cleanScore = Number.isInteger(score) ? score : score.toFixed(2);
+        const siteUrl = window.location.origin + window.location.pathname;
 
         const scoreCard = document.getElementById("quiz-score-card");
         scoreCard.style.display = "block";
         scoreCard.innerHTML = `
             <h2 style="color:var(--green-dark); margin-bottom:6px;">🎉 তোমার স্কোর: ${cleanScore} / ${activeQuiz.questions.length}</h2>
             <p style="font-weight:700; font-size:0.92rem; margin-bottom:10px;">✅ সঠিক: ${right} | ❌ ভুল: ${wrong} | ⚪ বাদ: ${skip}</p>
-            <a href="https://api.whatsapp.com/send?text=🏆 *Crack Competitive Bangla - ${encodeURIComponent(activeQuiz.title)}*%0A📊 আমার স্কোর: *${cleanScore} / ${activeQuiz.questions.length}*%0A✅ সঠিক: ${right} | ❌ ভুল: ${wrong}" target="_blank" class="btn-wa">📲 WhatsApp-এ Score শেয়ার করো</a>
+            <a href="https://api.whatsapp.com/send?text=${encodeURIComponent(`🏆 *Crack Competitive Bangla - ${activeQuiz.title}*
+📊 আমার স্কোর: *${cleanScore} / ${activeQuiz.questions.length}*
+✅ সঠিক: ${right} | ❌ ভুল: ${wrong}
+
+🔗 পরীক্ষা দাও: ${siteUrl}`)}" target="_blank" class="btn-wa">📲 WhatsApp-এ Score শেয়ার করো</a>
         `;
         document.getElementById("submit-quiz-btn").style.display = "none";
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1336,32 +1018,32 @@
         document.getElementById("mock-list-container").style.display = "block";
     }
 
-    // ================= PDF NOTES RENDER =================
-    function renderPdfNotesList() {
-        const container = document.getElementById("pdf-list-container");
+    // ================= PAID BATCHES =================
+    function renderBatchesList() {
+        const container = document.getElementById("batches-list-container");
         container.innerHTML = "";
 
-        if (SITE_CONFIG.pdfNotes.length === 0) {
-            container.innerHTML = `
-                <div class="empty-state">
-                    <h3 style="color:var(--blue-dark); margin-bottom:6px;">📚 এখনো কোনো PDF Notes আপলোড করা হয়নি</h3>
-                    <p style="font-size:0.88rem;">পরবর্তীতে এখানে বিষয়ভিত্তিক PDF নোটস ও ই-বুক যুক্ত করা হবে।</p>
-                </div>
-            `;
+        if (SITE_CONFIG.paidBatches.length === 0) {
+            container.innerHTML = `<div class="empty-state"><h3>বর্তমানে কোনো Paid Batch লিস্ট করা নেই।</h3></div>`;
             return;
         }
 
-        SITE_CONFIG.pdfNotes.forEach((pdf, index) => {
+        SITE_CONFIG.paidBatches.forEach((batch, index) => {
             const card = document.createElement("div");
             card.className = "card item-row";
-            const delBtn = isAdminLoggedIn ? `<button class="btn-danger" onclick="deletePdfNote(${index})">🗑️ Delete</button>` : "";
+            const delBtn = isAdminLoggedIn ? `<button class="btn-danger" onclick="deleteBatch(${index})">🗑️ Delete</button>` : "";
+            const payUrl = batch.link && batch.link.trim() !== "" 
+                ? batch.link 
+                : `https://wa.me/919832990058?text=${encodeURIComponent("Sir, ami " + batch.title + " batch-e join hote chai.")}`;
+
             card.innerHTML = `
                 <div class="item-info">
-                    <h3>📄 ${pdf.title}</h3>
-                    <p>${pdf.desc}</p>
+                    <span class="price-tag">💳 ফি: ${batch.price}</span>
+                    <h3>${batch.title}</h3>
+                    <p>${batch.desc}</p>
                 </div>
-                <div>
-                    <a href="${pdf.link}" target="_blank" class="btn-blue">⬇ ডাউনলোড PDF</a>
+                <div class="item-actions">
+                    <a href="${payUrl}" target="_blank" class="btn-green">✅ এখনই ভর্তি হও (Pay / Join)</a>
                     ${delBtn}
                 </div>
             `;
@@ -1369,7 +1051,7 @@
         });
     }
 
-    // ================= ADMIN AUTH & MANAGEMENT =================
+    // ================= ADMIN FUNCTIONS =================
     function openAdminAuth() {
         if (isAdminLoggedIn) {
             document.getElementById("admin-dashboard").style.display = "block";
@@ -1393,7 +1075,7 @@
             document.getElementById("admin-nav-btn").innerText = "🔓 Admin Active";
             renderAll();
         } else {
-            alert("❌ ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন।");
+            alert("❌ ভুল পাসওয়ার্ড!");
         }
     }
 
@@ -1406,7 +1088,8 @@
 
     function addNewMockTest() {
         const title = document.getElementById("new-test-title").value.trim();
-        const timeMins = parseInt(document.getElementById("new-test-time").value) || 20;
+        const badge = document.getElementById("new-test-badge").value.trim() || "Paid Batch";
+        const timeMins = parseInt(document.getElementById("new-test-time").value) || 30;
         const negMark = parseFloat(document.getElementById("new-test-neg").value) || 0;
         const rawText = document.getElementById("new-test-raw").value.trim();
 
@@ -1434,12 +1117,13 @@
         }
 
         if (parsedQuestions.length === 0) {
-            alert("প্রশ্নের ফরম্যাট সঠিক হয়নি! প্রতিটি লাইনে ৫টি '|' চিহ্ন দিয়ে প্রশ্ন, ৪টি অপশন ও সঠিক উত্তর (A/B/C/D) লিখুন।");
+            alert("প্রশ্নের ফরম্যাট সঠিক হয়নি! প্রতিটি লাইনে '|' দিয়ে প্রশ্ন, ৪টি অপশন ও সঠিক উত্তর (A/B/C/D) লিখুন।");
             return;
         }
 
         SITE_CONFIG.mockTests.unshift({
             title,
+            badge,
             timeMins,
             negMark,
             questions: parsedQuestions
@@ -1449,48 +1133,56 @@
         renderAll();
         document.getElementById("new-test-title").value = "";
         document.getElementById("new-test-raw").value = "";
-        alert(`✅ "${title}" (${parsedQuestions.length}টি প্রশ্ন) সফলভাবে যুক্ত হয়েছে! সব স্টুডেন্টদের দেখাতে উপরে "Save & Download Updated Site" বাটনে ক্লিক করে Netlify-এ আপলোড করুন।`);
+        alert(`✅ "${title}" (${parsedQuestions.length}টি প্রশ্ন) যুক্ত হয়েছে! লাইভ সাইটে আপডেট করতে উপরে "Save & Download Updated Site" বাটনে ক্লিক করুন।`);
     }
 
     function deleteMockTest(index) {
-        if (confirm("আপনি কি নিশ্চিতভাবে এই Mock Test-টি ডিলিট করতে চান?")) {
+        if (confirm("আপনি কি নিশ্চিতভাবে এই Paid Mock Test-টি ডিলিট করতে চান?")) {
             SITE_CONFIG.mockTests.splice(index, 1);
             saveLocalState();
             renderAll();
         }
     }
 
-    function addNewPdfNote() {
-        const title = document.getElementById("new-pdf-title").value.trim();
-        const desc = document.getElementById("new-pdf-desc").value.trim() || "ফ্রি স্টাডি নোটস PDF";
-        const link = document.getElementById("new-pdf-link").value.trim();
+    function addNewBatch() {
+        const title = document.getElementById("new-batch-title").value.trim();
+        const price = document.getElementById("new-batch-price").value.trim() || "₹99";
+        const desc = document.getElementById("new-batch-desc").value.trim() || "স্পেশাল পেইড মক টেস্ট ব্যাচ";
+        const link = document.getElementById("new-batch-link").value.trim();
 
-        if (!title || !link) {
-            alert("দয়া করে PDF-এর নাম এবং লিংক দিন।");
+        if (!title) {
+            alert("দয়া করে ব্যাচের নাম লিখুন।");
             return;
         }
 
-        SITE_CONFIG.pdfNotes.unshift({ title, desc, link });
+        SITE_CONFIG.paidBatches.unshift({ title, price, desc, link });
         saveLocalState();
         renderAll();
-        document.getElementById("new-pdf-title").value = "";
-        document.getElementById("new-pdf-desc").value = "";
-        document.getElementById("new-pdf-link").value = "";
-        alert("✅ PDF নোটস যুক্ত হয়েছে! লাইভ সাইটে আপডেট করতে 'Save & Download Updated Site' বাটনে ক্লিক করুন।");
+        document.getElementById("new-batch-title").value = "";
+        document.getElementById("new-batch-price").value = "";
+        document.getElementById("new-batch-desc").value = "";
+        document.getElementById("new-batch-link").value = "";
+        alert("✅ নতুন Paid Batch যুক্ত হয়েছে! লাইভ সাইটে আপডেট করতে 'Save & Download Updated Site' বাটনে ক্লিক করুন।");
     }
 
-    function deletePdfNote(index) {
-        if (confirm("আপনি কি নিশ্চিতভাবে এই PDF নোটসটি ডিলিট করতে চান?")) {
-            SITE_CONFIG.pdfNotes.splice(index, 1);
+    function deleteBatch(index) {
+        if (confirm("আপনি কি নিশ্চিতভাবে এই ব্যাচটি ডিলিট করতে চান?")) {
+            SITE_CONFIG.paidBatches.splice(index, 1);
             saveLocalState();
             renderAll();
         }
     }
 
     function saveGeneralSettings() {
+        const newCode = document.getElementById("edit-access-code").value.trim();
+        const newGroup = document.getElementById("edit-free-group").value.trim();
+        const newLogo = document.getElementById("edit-logo-url").value.trim();
         const newNotice = document.getElementById("edit-notice-input").value.trim();
         const newPass = document.getElementById("edit-admin-pass").value.trim();
 
+        if (newCode) SITE_CONFIG.studentAccessCode = newCode;
+        if (newGroup) SITE_CONFIG.freeGroupLink = newGroup;
+        SITE_CONFIG.logoUrl = newLogo;
         if (newNotice) SITE_CONFIG.noticeText = newNotice;
         if (newPass) {
             if (newPass.length < 4) {
@@ -1503,21 +1195,19 @@
 
         saveLocalState();
         renderAll();
-        alert("✅ Settings সেভ হয়েছে! স্থায়ীভাবে সেভ রাখতে 'Save & Download Updated Site' বাটনে ক্লিক করুন।");
+        alert("✅ সব Settings সেভ হয়েছে! স্থায়ীভাবে সেভ রাখতে 'Save & Download Updated Site' বাটনে ক্লিক করুন।");
     }
 
-    // Export standalone HTML with embedded updated SITE_CONFIG so everyone sees updates on Netlify
     function exportUpdatedWebsite() {
         const docClone = document.documentElement.cloneNode(true);
-        
-        // Reset UI states in exported HTML
         docClone.querySelector("#admin-dashboard").style.display = "none";
         docClone.querySelector("#admin-login-modal").style.display = "none";
+        docClone.querySelector("#student-access-modal").style.display = "none";
         docClone.querySelector("#admin-nav-btn").innerText = "🔒 Admin";
         docClone.querySelector("#quiz-play-area").style.display = "none";
         docClone.querySelector("#mock-list-container").style.display = "block";
         docClone.querySelector("#mock-list-container").innerHTML = "";
-        docClone.querySelector("#pdf-list-container").innerHTML = "";
+        docClone.querySelector("#batches-list-container").innerHTML = "";
 
         const dataScript = docClone.querySelector("#site-data-script");
         dataScript.textContent = `\n    let SITE_CONFIG = ${JSON.stringify(SITE_CONFIG, null, 4)};\n`;
@@ -1533,140 +1223,5 @@
     renderAll();
 </script>
 
-
-
-<script async="" src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="32c096dc-12a9-424d-88db-2ebfc00a8a46" data-app-host="app.netlify.com" data-account-tier="free"></script>
-<iframe id="nl-badge-frame" title="Powered by Netlify" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;&lt;style&gt;
-    :root{--nl-vw:980px;--nl-vh:1729px}
-    *{box-sizing:border-box}
-    html,body{margin:0;padding:0;background:transparent;overflow:hidden}
-    body{display:flex;align-items:flex-end;justify-content:flex-end;height:100vh;
-      padding:8px 18px 18px 8px;
-      font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.5;color:#f4f9f9;-webkit-font-smoothing:antialiased}
-    .nl-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:10px;width:max-content;max-width:calc(var(--nl-vw,100vw) - 26px)}
-    button{font-family:inherit;cursor:pointer}
-    :focus-visible{outline:2px solid #32e6e2;outline-offset:2px;border-radius:6px}
-    .nl-icon-btn{position:relative;flex:none;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid transparent;background:transparent;color:#d5e3e6;transition:background .15s ease,color .15s ease}
-    .nl-icon-btn:hover{background:rgba(255,255,255,0.08);color:#f4f9f9}
-    .nl-tap::after{content:&quot;&quot;;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-      width:max(100%,44px);height:max(100%,44px)}
-    @keyframes nl-rise{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
-    @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
-  
-      .nl-card{position:relative;display:none;width:min(340px,calc(var(--nl-vw,100vw) - 26px));max-height:calc(var(--nl-vh,100vh) - 84px);overflow-y:auto;background:linear-gradient(180deg,#132832 0%,#0e1e25 100%);border:1px solid rgba(255,255,255,0.09);border-radius:18px;padding:18px;transform-origin:bottom right;animation:nl-rise .3s cubic-bezier(.34,1.4,.4,1) both}
-      .nl-card.open{display:block}
-      .nl-card-close{position:absolute;top:10px;right:10px}
-      .nl-card h2{margin:0;padding-right:30px;font-size:16px;font-weight:750;letter-spacing:-0.015em;line-height:1.35}
-      .nl-card h2 em{font-style:normal;background:linear-gradient(90deg,#32e6e2,#4d7cfe,#9a6bff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-      .nl-card p{margin:8px 0 0;font-size:12.5px;color:#d5e3e6}
-      .nl-prompt{position:relative;margin-top:14px;background:#10222b;border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:10px 12px;transition:border-color .15s ease,box-shadow .15s ease}
-      .nl-prompt:focus-within{border-color:#05bdba;box-shadow:0 0 0 3px rgba(5,189,186,0.18)}
-      .nl-prompt textarea{display:block;width:100%;height:38px;resize:none;border:0;outline:none;background:transparent;color:#f4f9f9;font:inherit;font-size:13px;line-height:19px;padding:0 28px 0 0}
-      .nl-prompt textarea::placeholder{color:#a9bdc2}
-      .nl-send{position:absolute;right:9px;bottom:9px;width:24px;height:24px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:#05bdba;color:#02191b;transition:background .15s ease}
-      .nl-send:hover{background:#32e6e2}
-      @media (pointer: coarse){
-        .nl-prompt textarea{font-size:16px;line-height:21px;height:42px}
-      }
-      .nl-or{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:10.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#a9bdc2}
-      .nl-or::before,.nl-or::after{content:&quot;&quot;;flex:1;height:1px;background:rgba(255,255,255,0.09)}
-      .nl-drop{display:flex;align-items:center;justify-content:space-between;gap:6px;text-decoration:none;background:#1b3a45;border:1px solid rgba(255,255,255,0.09);border-radius:10px;padding:10px 12px;font-size:13px;font-weight:600;color:#cfe0e3;transition:background .15s ease,color .15s ease,border-color .15s ease}
-      .nl-drop:hover{background:#224753;color:#f4f9f9;border-color:rgba(50,230,226,0.3)}
-      .nl-drop .nl-arrow{transition:transform .18s cubic-bezier(.34,1.4,.4,1)}
-      .nl-drop:hover .nl-arrow{transform:translateX(3px)}
-      .nl-badge{display:flex;align-items:center;gap:9px;white-space:nowrap;border:1px solid rgba(255,255,255,0.09);background:linear-gradient(180deg,#142b34,#0e1e25);color:#f4f9f9;border-radius:999px;padding:9px 14px 9px 11px;font-size:13px;font-weight:600;letter-spacing:0.01em;transition:border-color .2s ease}
-      .nl-badge:hover{border-color:rgba(50,230,226,0.26)}
-      .nl-hide{display:block;width:100%;margin-top:10px;border:0;background:transparent;color:#a9bdc2;font-size:11.5px;font-weight:600;padding:4px;border-radius:8px;transition:color .15s ease}
-      .nl-hide:hover{color:#d5e3e6;text-decoration:underline}
-      .nl-badge-label{color:#d5e3e6;font-weight:500}
-      .nl-badge-brand{font-weight:750}
-    &lt;/style&gt;&lt;/head&gt;&lt;body&gt;
-      &lt;div class=&quot;nl-wrap&quot;&gt;
-        &lt;section class=&quot;nl-card&quot; id=&quot;nl-card&quot; aria-label=&quot;Build your own site on Netlify&quot;&gt;
-          &lt;button type=&quot;button&quot; class=&quot;nl-icon-btn nl-tap nl-card-close&quot; id=&quot;nl-card-close&quot; aria-label=&quot;Close&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.9&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4.5 4.5 11.5 11.5M11.5 4.5 4.5 11.5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
-          &lt;h2&gt;&lt;em&gt;Build your own site with Netlify&lt;/em&gt;&lt;/h2&gt;
-          &lt;p&gt;Describe what you want, and an AI agent designs, builds and deploys it in minutes.&lt;/p&gt;
-          &lt;form class=&quot;nl-prompt&quot; action=&quot;https://app.netlify.com/start&quot; method=&quot;get&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;
-            &lt;textarea name=&quot;prompt&quot; rows=&quot;2&quot; required maxlength=&quot;300&quot; autocomplete=&quot;off&quot;
-                      enterkeyhint=&quot;go&quot;
-                      placeholder=&quot;A shop for my handmade surfboards&amp;hellip;&quot;
-                      aria-label=&quot;Describe the site you want to build&quot;&gt;&lt;/textarea&gt;
-            &lt;button type=&quot;submit&quot; class=&quot;nl-send nl-tap&quot; aria-label=&quot;Build this site&quot;&gt;&lt;svg width=&quot;13&quot; height=&quot;13&quot; viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 12.75v-9.5M3.9 7.35 8 3.25l4.1 4.1&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
-            &lt;input type=&quot;hidden&quot; name=&quot;utm_source&quot; value=&quot;netlify_badge&quot;&gt;
-            &lt;input type=&quot;hidden&quot; name=&quot;utm_campaign&quot; value=&quot;loops&quot;&gt;
-            &lt;input type=&quot;hidden&quot; name=&quot;utm_medium&quot; value=&quot;owned&quot;&gt;
-            &lt;input type=&quot;hidden&quot; name=&quot;utm_content&quot; value=&quot;prompt&quot;&gt;
-            &lt;input type=&quot;hidden&quot; name=&quot;utm_id&quot; value=&quot;32c096dc-12a9-424d-88db-2ebfc00a8a46&quot;&gt;
-            
-          &lt;/form&gt;
-          &lt;div class=&quot;nl-or&quot;&gt;&lt;span&gt;or&lt;/span&gt;&lt;/div&gt;
-          &lt;a class=&quot;nl-drop&quot; href=&quot;https://app.netlify.com/drop?utm_source=netlify_badge&amp;utm_campaign=loops&amp;utm_medium=owned&amp;utm_content=drop&amp;utm_id=32c096dc-12a9-424d-88db-2ebfc00a8a46&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;
-            &lt;span&gt;Drop a site you already have&lt;/span&gt;&lt;span class=&quot;nl-arrow&quot; aria-hidden=&quot;true&quot;&gt;&amp;rarr;&lt;/span&gt;
-          &lt;/a&gt;
-          
-        &lt;/section&gt;
-        &lt;button type=&quot;button&quot; class=&quot;nl-badge&quot; id=&quot;nl-badge&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;nl-card&quot;
-                aria-label=&quot;Powered by Netlify — build your own site&quot;&gt;
-          &lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;-45.625 -47.625 456.25 456.25&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;
-    &lt;path fill-rule=&quot;evenodd&quot; clip-rule=&quot;evenodd&quot; d=&quot;M122.608 207.222V298.975C122.608 301.415 123.574 303.775 125.317 305.518L177.467 357.668C181.06 361.261 186.932 361.261 190.525 357.668L232.675 315.519C236.268 311.926 236.268 306.053 232.675 302.434L133.119 202.878C129.231 198.99 122.608 201.726 122.608 207.222Z&quot; fill=&quot;white&quot;/&gt;
-    &lt;path fill-rule=&quot;evenodd&quot; clip-rule=&quot;evenodd&quot; d=&quot;M232.675 44.8449L190.525 2.69468C186.932 -0.898228 181.06 -0.898228 177.467 2.69468L125.317 54.846C123.574 56.5889 122.608 58.922 122.608 61.362V153.115C122.608 158.584 129.231 161.346 133.119 157.459L232.675 57.9031C236.268 54.3101 236.268 48.4385 232.675 44.8187V44.8449Z&quot; fill=&quot;white&quot;/&gt;
-    &lt;path fill-rule=&quot;evenodd&quot; clip-rule=&quot;evenodd&quot; d=&quot;M307.482 126.543L151.056 174.243C145.238 176.012 145.238 184.243 151.056 186.013L307.482 233.713C310.726 234.705 314.319 233.82 316.706 231.407L361.483 186.629C365.076 183.036 365.076 177.165 361.483 173.545L316.706 128.767C314.292 126.354 310.753 125.469 307.482 126.462V126.515V126.543Z&quot; fill=&quot;white&quot;/&gt;
-    &lt;path d=&quot;M48.6878 131.481L6.52195 173.647C2.91992 177.249 2.91992 183.089 6.52195 186.691L48.6883 228.857C52.2903 232.459 58.1302 232.459 61.7322 228.857L103.898 186.691C107.5 183.089 107.5 177.249 103.898 173.647L61.7317 131.481C58.1297 127.879 52.2899 127.879 48.6878 131.481Z&quot; fill=&quot;white&quot;/&gt;&lt;/svg&gt;
-          &lt;span&gt;&lt;span class=&quot;nl-badge-label&quot;&gt;Powered by&lt;/span&gt; &lt;span class=&quot;nl-badge-brand&quot;&gt;Netlify&lt;/span&gt;&lt;/span&gt;
-        &lt;/button&gt;
-      &lt;/div&gt;
-      &lt;script&gt;
-        
-    function nlSend(){
-      var wrap=document.querySelector('.nl-wrap'),boxes=[];
-      for(var i=0;i&lt;wrap.children.length;i++){
-        var c=wrap.children[i];
-        if(!c.offsetWidth||!c.offsetHeight)continue;
-        boxes.push({x:c.offsetLeft-wrap.offsetLeft+8,
-                    y:c.offsetTop-wrap.offsetTop+8,
-                    w:c.offsetWidth,h:c.offsetHeight});
-      }
-      parent.postMessage({nlHud:'resize',
-        width:wrap.offsetWidth+26,
-        height:wrap.offsetHeight+26,
-        boxes:boxes},'*');
-    }
-    function nlSendSoon(){requestAnimationFrame(nlSend);}
-    window.addEventListener('load',nlSend);
-    window.addEventListener('message',function(e){
-      if(e.source!==parent||!e.data||e.data.nlHud!=='viewport')return;
-      var s=document.documentElement.style;
-      s.setProperty('--nl-vw',e.data.w+'px');
-      s.setProperty('--nl-vh',e.data.h+'px');
-      document.documentElement.classList.toggle('nl-narrow',e.data.w&lt;600);
-      nlSendSoon();
-    });
-    var nlCoarse=window.matchMedia('(pointer: coarse)').matches;
-    function nlSubmit(form){
-      if(form.requestSubmit)return form.requestSubmit();
-      if(form.checkValidity&amp;&amp;!form.checkValidity())
-        return form.reportValidity&amp;&amp;form.reportValidity();
-      form.submit();
-    }
-  
-        var badge=document.getElementById('nl-badge'),card=document.getElementById('nl-card'),
-            box=card.querySelector('textarea');
-        function setOpen(open){
-          card.classList.toggle('open',open);
-          badge.setAttribute('aria-expanded',open?'true':'false');
-          nlSendSoon();
-          if(open&amp;&amp;!nlCoarse)box.focus();
-        }
-        box.addEventListener('keydown',function(e){
-          if(e.key==='Enter'&amp;&amp;!e.shiftKey){e.preventDefault();nlSubmit(box.form);}
-        });
-        badge.addEventListener('click',function(){setOpen(!card.classList.contains('open'));});
-        document.getElementById('nl-card-close').addEventListener('click',function(){setOpen(false);badge.focus();});
-        document.addEventListener('keydown',function(e){
-          if(e.key==='Escape'&amp;&amp;card.classList.contains('open')){setOpen(false);badge.focus();}
-        });
-        card.addEventListener('click',function(e){
-          if(e.target.closest('#nl-hide'))parent.postMessage({nlHud:'state',value:'hidden'},'*');
-        });
-      &lt;/script&gt;
-    &lt;/body&gt;&lt;/html&gt;" style="position: fixed; bottom: 0px; right: 0px; border: 0px; margin: 0px; padding: 0px; background: transparent; color-scheme: dark; z-index: 2147483645; width: 192px; height: 64px; clip-path: path(&quot;M 3 3 H 179 V 51 H 3 Z&quot;);" data-nl-ready="1"></iframe></body></html>
+</body>
+</html>
