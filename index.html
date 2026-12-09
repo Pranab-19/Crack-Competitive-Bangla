@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crack Competitive Bangla | Pranab Gope</title>
+    <style>
+        :root {
+            --blue-dark: #0f2952;
+            --blue: #1d4ed8;
+            --blue-light: #eff6ff;
+            --green-dark: #15803d;
+            --green: #16a34a;
+            --green-light: #dcfce7;
+            --white: #ffffff;
+            --bg: #f4f7fb;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #dbeafe;
+            --red: #dc2626;
+            --red-light: #fee2e2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.55;
+            padding-bottom: 50px;
+        }
+
+        /* Navbar */
+        header {
+            background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 60%, var(--green-dark) 100%);
+            color: var(--white);
+            padding: 16px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 12px rgba(15, 41, 82, 0.2);
+        }
+
+        .nav-container {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--white);
+            color: var(--blue-dark);
+            font-weight: 800;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            border: 2px solid var(--green);
+        }
+
+        .brand-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+
+        .brand-sub {
+            font-size: 0.8rem;
+            opacity: 0.92;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-wa {
+            background: #25D366;
+            color: var(--white);
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+
+        .btn-admin-toggle {
+            background: rgba(255, 255, 255, 0.18);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-admin-toggle:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        /* Hero Banner */
+        .hero {
+            max-width: 960px;
+            margin: 18px auto 0;
+            padding: 0 14px;
+        }
+
+        .hero-box {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 22px 20px;
+            border: 1px solid var(--border);
+            border-top: 5px solid var(--green);
+            box-shadow: 0 2px 10px rgba(29, 78, 216, 0.06);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .hero-text h1 {
+            font-size: 1.35rem;
+            color: var(--blue-dark);
+            margin-bottom: 6px;
+        }
+
+        .hero-text p {
+            font-size: 0.92rem;
+            color: var(--muted);
+            max-width: 600px;
+        }
+
+        .educator-pill {
+            display: inline-block;
+            margin-top: 8px;
+            background: var(--green-light);
+            color: var(--green-dark);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        /* Main Tabs */
+        .main-container {
+            max-width: 960px;
+            margin: 18px auto;
+            padding: 0 14px;
+        }
+
+        .notice-strip {
+            background: var(--blue-light);
+            border-left: 4px solid var(--blue);
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            color: var(--blue-dark);
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .tabs-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            background: var(--white);
+            padding: 6px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 18px;
+        }
+
+        .tab-btn {
+            padding: 11px 8px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--muted);
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--blue) 0%, var(--green) 100%);
+            color: var(--white);
+            box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+        }
+
+        .section-panel {
+            display: none;
+        }
+
+        .section-panel.active {
+            display: block;
+        }
+
+        /* Cards & Lists */
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+        }
+
+        .item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .item-info h3 {
+            font-size: 1.02rem;
+            color: var(--blue-dark);
+            margin-bottom: 3px;
+        }
+
+        .item-info p {
+            font-size: 0.84rem;
+            color: var(--muted);
+        }
+
+        .btn-green {
+            background: var(--green);
+            color: var(--white);
+            border: none;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-green:hover {
+            background: var(--green-dark);
+        }
+
+        .btn-blue {
+            background: var(--blue);
+            color: var(--white);
+            border: none;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-danger {
+            background: var(--red);
+            color: var(--white);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-left: 6px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 36px 16px;
+            background: var(--white);
+            border-radius: 12px;
+            border: 1px dashed #93c5fd;
+            color: var(--muted);
+        }
+
+        /* Quiz Styles */
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--blue-light);
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+            font-weight: 700;
+            color: var(--blue-dark);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .opt-btn {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            text-align: left;
+            padding: 11px 14px;
+            margin-top: 8px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            background: var(--white);
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .opt-btn.selected {
+            background: var(--blue-light);
+            border-color: var(--blue);
+            color: var(--blue-dark);
+            font-weight: 700;
+        }
+
+        .opt-btn.correct {
+            background: var(--green-light);
+            border-color: var(--green);
+            color: var(--green-dark);
+            font-weight: 700;
+        }
+
+        .opt-btn.wrong {
+            background: var(--red-light);
+            border-color: var(--red);
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        .opt-circle {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+        /* Admin Panel Modal & Box */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-box {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 22px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border-top: 5px solid var(--blue);
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--blue-dark);
+            margin-bottom: 4px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.92rem;
+        }
+
+        textarea.form-control {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        #admin-dashboard {
+            display: none;
+            background: #f0fdf4;
+            border: 2px solid var(--green);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #bbf7d0;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 720px) {
+            .admin-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .admin-subcard {
+            background: var(--white);
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid #bbf7d0;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 16px;
+            color: var(--muted);
+            font-size: 0.86rem;
+            border-top: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <div class="brand">
+            <div class="logo-badge">CCB</div>
+            <div>
+                <div class="brand-title">Crack Competitive Bangla</div>
+                <div class="brand-sub">WBCS • WBP • PSC • WB TET Study Portal</div>
+            </div>
+        </div>
+        <div class="nav-actions">
+            <a href="https://wa.me/919832990058?text=Hello%20Pranab%20Sir,%20Crack%20Competitive%20Bangla%20website%20theke%20message%20korchi." target="_blank" class="btn-wa">
+                💬 WhatsApp: 9832990058
+            </a>
+            <button class="btn-admin-toggle" id="admin-nav-btn" onclick="openAdminAuth()">🔒 Admin</button>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-box">
+        <div class="hero-text">
+            <h1>প্রতিযোগিতামূলক পরীক্ষার সেরা প্রস্তুতি এখন এক জায়গায়</h1>
+            <p>ঘরে বসেই ফ্রি অনলাইন মক টেস্ট দাও, তাৎক্ষণিক রেজাল্ট ও নেগেটিভ মার্কিং যাচাই করো এবং বিষয়ভিত্তিক PDF স্টাডি নোটস ডাউনলোড করো।</p>
+            <span class="educator-pill">👨‍🏫 পরিচালনায়: Pranab Gope</span>
+        </div>
+        <div>
+            <a href="https://wa.me/919832990058?text=Sir,%20ami%20WhatsApp%20group-e%20join%20hote%20chai." target="_blank" class="btn-green">
+                📲 WhatsApp গ্রুপে যুক্ত হও
+            </a>
+        </div>
+    </div>
+</section>
+
+<div class="main-container">
+
+    <!-- ================= ADMIN CONTROL PANEL (শুধুমাত্র পাসওয়ার্ড দিলে খুলবে) ================= -->
+    <div id="admin-dashboard">
+        <div class="admin-header">
+            <div>
+                <h2 style="color: var(--green-dark); font-size: 1.15rem;">🛠️ Admin Control Panel (Pranab Gope)</h2>
+                <p style="font-size: 0.82rem; color: var(--muted);">এখান থেকে নতুন Mock Test, PDF Notes ও Notice আপলোড বা ডিলিট করো।</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn-blue" onclick="exportUpdatedWebsite()" title="সব স্টুডেন্টদের জন্য লাইভ সাইটে আপডেট করতে এটি ডাউনলোড করে Netlify-এ আপলোড করো">💾 Save &amp; Download Updated Site</button>
+                <button class="btn-danger" onclick="logoutAdmin()">Logout</button>
+            </div>
+        </div>
+
+        <div class="admin-grid">
+            <!-- Upload New Mock Test -->
+            <div class="admin-subcard">
+                <h3 style="color: var(--blue-dark); font-size: 1rem; margin-bottom: 10px;">📝 নতুন Mock Test আপলোড করো</h3>
+                <div class="form-group">
+                    <label>মক টেস্টের নাম (Title):</label>
+                    <input type="text" id="new-test-title" class="form-control" placeholder="যেমন: GK Special Mock Test - Set 01">
+                </div>
+                <div class="form-group">
+                    <label>সময় (মিনিট) ও নেগেটিভ মার্কিং:</label>
+                    <div style="display:flex; gap:8px;">
+                        <input type="number" id="new-test-time" class="form-control" value="20" placeholder="মিনিট">
+                        <input type="number" step="0.05" id="new-test-neg" class="form-control" value="0.25" placeholder="নেগেটিভ (0.25)">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>প্রশ্ন ও উত্তর (নিচের ফরম্যাটে পেস্ট করো):</label>
+                    <textarea id="new-test-raw" class="form-control" placeholder="প্রশ্ন | অপশন A | অপশন B | অপশন C | অপশন D | সঠিক অপশন (A/B/C/D)&#10;&#10;উদাহরণ:&#10;ডেঙ্গি জ্বর কোন মশার কামড়ে হয়? | অ্যানোফিলিস | কিউলেক্স | এডিস | মাছি | C&#10;ভারতের বর্তমান রাষ্ট্রপতি কে? | দ্রৌপদী মুর্মু | রামনাথ কোবিন্দ | জগদীপ ধনখড় | কেউ নন | A"></textarea>
+                </div>
+                <button class="btn-green" style="width:100%;" onclick="addNewMockTest()">➕ Mock Test পাবলিশ করো</button>
+            </div>
+
+            <!-- Upload PDF & Settings -->
+            <div class="admin-subcard">
+                <h3 style="color: var(--blue-dark); font-size: 1rem; margin-bottom: 10px;">📚 নতুন PDF Notes / E-book যোগ করো</h3>
+                <div class="form-group">
+                    <label>PDF নোটসের নাম:</label>
+                    <input type="text" id="new-pdf-title" class="form-control" placeholder="যেমন: সংবিধান সম্পূর্ণ নোটস PDF">
+                </div>
+                <div class="form-group">
+                    <label>বিবরণ / বিষয়:</label>
+                    <input type="text" id="new-pdf-desc" class="form-control" placeholder="যেমন: WBCS ও PSC-র জন্য বাছাই করা নোটস">
+                </div>
+                <div class="form-group">
+                    <label>Google Drive বা ডাউনলোড লিংক:</label>
+                    <input type="url" id="new-pdf-link" class="form-control" placeholder="https://drive.google.com/...">
+                </div>
+                <button class="btn-blue" style="width:100%; margin-bottom: 16px;" onclick="addNewPdfNote()">➕ PDF যোগ করো</button>
+
+                <hr style="border:0; border-top:1px solid #e2e8f0; margin:12px 0;">
+
+                <h3 style="color: var(--blue-dark); font-size: 0.95rem; margin-bottom: 8px;">⚙️ Notice &amp; Password পরিবর্তন</h3>
+                <div class="form-group">
+                    <label>নোটিশ বোর্ড টেক্সট:</label>
+                    <input type="text" id="edit-notice-input" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>নতুন Admin পাসওয়ার্ড (পরিবর্তন করতে চাইলে):</label>
+                    <input type="password" id="edit-admin-pass" class="form-control" placeholder="নতুন পাসওয়ার্ড লিখুন">
+                </div>
+                <button class="btn-green" style="width:100%;" onclick="saveGeneralSettings()">✅ Settings সেভ করো</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notice Strip -->
+    <div class="notice-strip" id="site-notice">
+        📢 <strong>নোটিশ:</strong> নিয়মিত ফ্রি মক টেস্ট ও স্টাডি নোটস পেতে আমাদের সাথে যুক্ত থাকো।
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs-bar">
+        <button class="tab-btn active" onclick="switchTab('mock', this)">📝 Mock Tests</button>
+        <button class="tab-btn" onclick="switchTab('notes', this)">📚 PDF Notes</button>
+        <button class="tab-btn" onclick="switchTab('about', this)">👨‍🏫 About &amp; Contact</button>
+    </div>
+
+    <!-- ================= TAB 1: MOCK TESTS ================= -->
+    <div id="panel-mock" class="section-panel active">
+        <div id="mock-list-container"></div>
+
+        <!-- Active Quiz Screen -->
+        <div id="quiz-play-area" style="display:none;">
+            <div class="quiz-top">
+                <span id="active-quiz-name">Mock Test</span>
+                <span id="active-quiz-timer">⏱️ 20:00</span>
+                <button class="btn-blue" style="padding:5px 10px; font-size:0.8rem;" onclick="closeQuiz()">⬅️ ফিরে যাও</button>
+            </div>
+            <div id="quiz-score-card" class="card" style="display:none; text-align:center; border:2px solid var(--green); background:var(--green-light);"></div>
+            <div id="quiz-questions-list"></div>
+            <button id="submit-quiz-btn" class="btn-green" style="width:100%; padding:13px; font-size:1rem;" onclick="finishQuiz()">✅ Submit Test &amp; Check Result</button>
+        </div>
+    </div>
+
+    <!-- ================= TAB 2: PDF NOTES ================= -->
+    <div id="panel-notes" class="section-panel">
+        <div id="pdf-list-container"></div>
+    </div>
+
+    <!-- ================= TAB 3: ABOUT & CONTACT ================= -->
+    <div id="panel-about" class="section-panel">
+        <div class="card">
+            <h2 style="color: var(--blue-dark); margin-bottom: 8px;">Crack Competitive Bangla সম্পর্কে</h2>
+            <p style="color: var(--text); font-size: 0.95rem; margin-bottom: 12px;">
+                স্বাগতম! আমি <strong>Pranab Gope</strong>। পশ্চিমবঙ্গের সমস্ত প্রতিযোগিতামূলক পরীক্ষার (WBCS, WBPSC, WBP, KP, WB Primary TET, Rail, SSC) ছাত্রছাত্রীদের সহজ বাংলায় মানসম্মত স্টাডি নোটস ও অনলাইন মক টেস্ট পৌঁছে দেওয়ার লক্ষ্যেই <strong>Crack Competitive Bangla</strong>-র পথচলা।
+            </p>
+            <div style="background: var(--blue-light); padding: 14px; border-radius: 10px; margin-bottom: 14px;">
+                <p style="font-weight: 700; color: var(--blue-dark); margin-bottom: 4px;">📞 সরাসরি যোগাযোগ ও WhatsApp:</p>
+                <p style="font-size: 0.92rem;">যেকোনো নোটস, মক টেস্ট বা পরীক্ষার বিষয়ে সাহায্যের জন্য সরাসরি মেসেজ করো: <strong>9832990058</strong></p>
+            </div>
+            <a href="https://wa.me/919832990058?text=Hello%20Pranab%20Sir!" target="_blank" class="btn-green">
+                💬 WhatsApp-এ মেসেজ পাঠাও
+            </a>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 <strong>Crack Competitive Bangla</strong> | Created &amp; Managed by <strong>Pranab Gope</strong>
+</footer>
+
+<!-- Admin Login Modal -->
+<div class="modal-backdrop" id="admin-login-modal">
+    <div class="modal-box">
+        <h3 style="color: var(--blue-dark); margin-bottom: 6px;">🔒 Admin Login</h3>
+        <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 14px;">শুধুমাত্র ওয়েবসাইট অ্যাডমিন (Pranab Gope) লগইন করতে পারবেন।</p>
+        <div class="form-group">
+            <label>Admin Password:</label>
+            <input type="password" id="admin-pass-input" class="form-control" placeholder="পাসওয়ার্ড দিন (ডিফল্ট: pranab123)" onkeydown="if(event.key==='Enter') verifyAdminLogin()">
+        </div>
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:14px;">
+            <button class="btn-danger" style="margin:0; padding:9px 14px;" onclick="closeAdminAuth()">বাতিল</button>
+            <button class="btn-green" onclick="verifyAdminLogin()">Login</button>
+        </div>
+    </div>
+</div>
+
+<script id="site-data-script">
+    // এই ডেটাগুলো তুমি Admin Panel থেকে লগইন করে সরাসরি পরিবর্তন, আপলোড বা ডিলিট করতে পারবে
+    let SITE_CONFIG = {
+        adminPassword: "pranab123",
+        noticeText: "📢 নোটিশ: নিয়মিত ফ্রি মক টেস্ট ও স্টাডি নোটস পেতে আমাদের সাথে যুক্ত থাকো।",
+        mockTests: [],
+        pdfNotes: []
+    };
+</script>
+
+<script>
+    // Load saved local changes if admin tested locally
+    const savedLocal = localStorage.getItem("ccb_site_data_v1");
+    if (savedLocal) {
+        try {
+            const parsed = JSON.parse(savedLocal);
+            SITE_CONFIG = { ...SITE_CONFIG, ...parsed };
+        } catch (e) {}
+    }
+
+    let isAdminLoggedIn = false;
+    let activeQuiz = null;
+    let userSelections = [];
+    let quizFinished = false;
+    let quizTimer = null;
+    let secondsLeft = 0;
+
+    function saveLocalState() {
+        localStorage.setItem("ccb_site_data_v1", JSON.stringify(SITE_CONFIG));
+    }
+
+    function renderAll() {
+        document.getElementById("site-notice").innerHTML = SITE_CONFIG.noticeText;
+        document.getElementById("edit-notice-input").value = SITE_CONFIG.noticeText;
+        renderMockTestsList();
+        renderPdfNotesList();
+    }
+
+    function switchTab(tab, btn) {
+        document.querySelectorAll(".section-panel").forEach(p => p.classList.remove("active"));
+        document.getElementById(`panel-${tab}`).classList.add("active");
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+    }
+
+    // ================= MOCK TESTS RENDER & PLAY =================
+    function renderMockTestsList() {
+        const container = document.getElementById("mock-list-container");
+        container.innerHTML = "";
+
+        if (SITE_CONFIG.mockTests.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <h3 style="color:var(--blue-dark); margin-bottom:6px;">📝 এখনো কোনো Mock Test আপলোড করা হয়নি</h3>
+                    <p style="font-size:0.88rem;">খুব শীঘ্রই নতুন মক টেস্ট যুক্ত হবে। অ্যাডমিন হলে উপরের <strong>Admin</strong> বাটনে লগইন করে প্রশ্ন আপলোড করুন।</p>
+                </div>
+            `;
+            return;
+        }
+
+        SITE_CONFIG.mockTests.forEach((test, index) => {
+            const card = document.createElement("div");
+            card.className = "card item-row";
+            const delBtn = isAdminLoggedIn ? `<button class="btn-danger" onclick="deleteMockTest(${index})">🗑️ Delete</button>` : "";
+            card.innerHTML = `
+                <div class="item-info">
+                    <h3>${test.title}</h3>
+                    <p>মোট প্রশ্ন: ${test.questions.length}টি | সময়: ${test.timeMins} মিনিট | নেগেটিভ মার্কিং: -${test.negMark}</p>
+                </div>
+                <div>
+                    <button class="btn-green" onclick="startQuiz(${index})">▶ পরীক্ষা দাও</button>
+                    ${delBtn}
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function startQuiz(index) {
+        activeQuiz = SITE_CONFIG.mockTests[index];
+        userSelections = new Array(activeQuiz.questions.length).fill(null);
+        quizFinished = false;
+        secondsLeft = (activeQuiz.timeMins || 20) * 60;
+
+        document.getElementById("mock-list-container").style.display = "none";
+        document.getElementById("quiz-play-area").style.display = "block";
+        document.getElementById("quiz-score-card").style.display = "none";
+        document.getElementById("submit-quiz-btn").style.display = "block";
+        document.getElementById("active-quiz-name").innerText = activeQuiz.title;
+
+        const qList = document.getElementById("quiz-questions-list");
+        qList.innerHTML = "";
+        const letters = ["A", "B", "C", "D"];
+
+        activeQuiz.questions.forEach((item, qIdx) => {
+            const card = document.createElement("div");
+            card.className = "card";
+            let optsHTML = "";
+            item.options.forEach((opt, oIdx) => {
+                optsHTML += `
+                    <button class="opt-btn" id="qopt-${qIdx}-${oIdx}" onclick="chooseOption(${qIdx}, ${oIdx})">
+                        <span class="opt-circle">${letters[oIdx]}</span>
+                        <span>${opt}</span>
+                    </button>
+                `;
+            });
+            card.innerHTML = `
+                <div style="font-weight:700; font-size:1rem; margin-bottom:6px; color:var(--blue-dark);">${qIdx + 1}. ${item.q}</div>
+                ${optsHTML}
+            `;
+            qList.appendChild(card);
+        });
+
+        clearInterval(quizTimer);
+        updateTimerText();
+        quizTimer = setInterval(() => {
+            secondsLeft--;
+            updateTimerText();
+            if (secondsLeft <= 0) {
+                clearInterval(quizTimer);
+                finishQuiz();
+            }
+        }, 1000);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateTimerText() {
+        const m = Math.floor(secondsLeft / 60);
+        const s = secondsLeft % 60;
+        document.getElementById("active-quiz-timer").innerText = `⏱️ ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function chooseOption(qIdx, oIdx) {
+        if (quizFinished) return;
+        if (userSelections[qIdx] !== null) {
+            document.getElementById(`qopt-${qIdx}-${userSelections[qIdx]}`).classList.remove("selected");
+        }
+        userSelections[qIdx] = oIdx;
+        document.getElementById(`qopt-${qIdx}-${oIdx}`).classList.add("selected");
+    }
+
+    function finishQuiz() {
+        if (quizFinished) return;
+        quizFinished = true;
+        clearInterval(quizTimer);
+
+        let right = 0, wrong = 0, skip = 0;
+        activeQuiz.questions.forEach((item, qIdx) => {
+            const sel = userSelections[qIdx];
+            const ans = item.ans;
+
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`qopt-${qIdx}-${i}`);
+                btn.disabled = true;
+                btn.classList.remove("selected");
+            }
+            document.getElementById(`qopt-${qIdx}-${ans}`).classList.add("correct");
+
+            if (sel === null) skip++;
+            else if (sel === ans) right++;
+            else {
+                wrong++;
+                document.getElementById(`qopt-${qIdx}-${sel}`).classList.add("wrong");
+            }
+        });
+
+        const neg = parseFloat(activeQuiz.negMark) || 0;
+        const score = (right * 1) - (wrong * neg);
+        const cleanScore = Number.isInteger(score) ? score : score.toFixed(2);
+
+        const scoreCard = document.getElementById("quiz-score-card");
+        scoreCard.style.display = "block";
+        scoreCard.innerHTML = `
+            <h2 style="color:var(--green-dark); margin-bottom:6px;">🎉 তোমার স্কোর: ${cleanScore} / ${activeQuiz.questions.length}</h2>
+            <p style="font-weight:700; font-size:0.92rem; margin-bottom:10px;">✅ সঠিক: ${right} | ❌ ভুল: ${wrong} | ⚪ বাদ: ${skip}</p>
+            <a href="https://api.whatsapp.com/send?text=🏆 *Crack Competitive Bangla - ${encodeURIComponent(activeQuiz.title)}*%0A📊 আমার স্কোর: *${cleanScore} / ${activeQuiz.questions.length}*%0A✅ সঠিক: ${right} | ❌ ভুল: ${wrong}" target="_blank" class="btn-wa">📲 WhatsApp-এ Score শেয়ার করো</a>
+        `;
+        document.getElementById("submit-quiz-btn").style.display = "none";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeQuiz() {
+        clearInterval(quizTimer);
+        document.getElementById("quiz-play-area").style.display = "none";
+        document.getElementById("mock-list-container").style.display = "block";
+    }
+
+    // ================= PDF NOTES RENDER =================
+    function renderPdfNotesList() {
+        const container = document.getElementById("pdf-list-container");
+        container.innerHTML = "";
+
+        if (SITE_CONFIG.pdfNotes.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <h3 style="color:var(--blue-dark); margin-bottom:6px;">📚 এখনো কোনো PDF Notes আপলোড করা হয়নি</h3>
+                    <p style="font-size:0.88rem;">পরবর্তীতে এখানে বিষয়ভিত্তিক PDF নোটস ও ই-বুক যুক্ত করা হবে।</p>
+                </div>
+            `;
+            return;
+        }
+
+        SITE_CONFIG.pdfNotes.forEach((pdf, index) => {
+            const card = document.createElement("div");
+            card.className = "card item-row";
+            const delBtn = isAdminLoggedIn ? `<button class="btn-danger" onclick="deletePdfNote(${index})">🗑️ Delete</button>` : "";
+            card.innerHTML = `
+                <div class="item-info">
+                    <h3>📄 ${pdf.title}</h3>
+                    <p>${pdf.desc}</p>
+                </div>
+                <div>
+                    <a href="${pdf.link}" target="_blank" class="btn-blue">⬇ ডাউনলোড PDF</a>
+                    ${delBtn}
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    // ================= ADMIN AUTH & MANAGEMENT =================
+    function openAdminAuth() {
+        if (isAdminLoggedIn) {
+            document.getElementById("admin-dashboard").style.display = "block";
+            return;
+        }
+        document.getElementById("admin-login-modal").style.display = "flex";
+        document.getElementById("admin-pass-input").value = "";
+        document.getElementById("admin-pass-input").focus();
+    }
+
+    function closeAdminAuth() {
+        document.getElementById("admin-login-modal").style.display = "none";
+    }
+
+    function verifyAdminLogin() {
+        const entered = document.getElementById("admin-pass-input").value;
+        if (entered === SITE_CONFIG.adminPassword) {
+            isAdminLoggedIn = true;
+            closeAdminAuth();
+            document.getElementById("admin-dashboard").style.display = "block";
+            document.getElementById("admin-nav-btn").innerText = "🔓 Admin Active";
+            renderAll();
+        } else {
+            alert("❌ ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন।");
+        }
+    }
+
+    function logoutAdmin() {
+        isAdminLoggedIn = false;
+        document.getElementById("admin-dashboard").style.display = "none";
+        document.getElementById("admin-nav-btn").innerText = "🔒 Admin";
+        renderAll();
+    }
+
+    function addNewMockTest() {
+        const title = document.getElementById("new-test-title").value.trim();
+        const timeMins = parseInt(document.getElementById("new-test-time").value) || 20;
+        const negMark = parseFloat(document.getElementById("new-test-neg").value) || 0;
+        const rawText = document.getElementById("new-test-raw").value.trim();
+
+        if (!title || !rawText) {
+            alert("দয়া করে মক টেস্টের নাম এবং প্রশ্নগুলো লিখুন।");
+            return;
+        }
+
+        const lines = rawText.split("\n").map(l => l.trim()).filter(l => l.length > 0);
+        const parsedQuestions = [];
+        const ansMap = { "A": 0, "B": 1, "C": 2, "D": 3 };
+
+        for (let line of lines) {
+            const parts = line.split("|").map(p => p.trim());
+            if (parts.length >= 6) {
+                const ansChar = parts[5].toUpperCase();
+                if (ansMap.hasOwnProperty(ansChar)) {
+                    parsedQuestions.push({
+                        q: parts[0],
+                        options: [parts[1], parts[2], parts[3], parts[4]],
+                        ans: ansMap[ansChar]
+                    });
+                }
+            }
+        }
+
+        if (parsedQuestions.length === 0) {
+            alert("প্রশ্নের ফরম্যাট সঠিক হয়নি! প্রতিটি লাইনে ৫টি '|' চিহ্ন দিয়ে প্রশ্ন, ৪টি অপশন ও সঠিক উত্তর (A/B/C/D) লিখুন।");
+            return;
+        }
+
+        SITE_CONFIG.mockTests.unshift({
+            title,
+            timeMins,
+            negMark,
+            questions: parsedQuestions
+        });
+
+        saveLocalState();
+        renderAll();
+        document.getElementById("new-test-title").value = "";
+        document.getElementById("new-test-raw").value = "";
+        alert(`✅ "${title}" (${parsedQuestions.length}টি প্রশ্ন) সফলভাবে যুক্ত হয়েছে! সব স্টুডেন্টদের দেখাতে উপরে "Save & Download Updated Site" বাটনে ক্লিক করে Netlify-এ আপলোড করুন।`);
+    }
+
+    function deleteMockTest(index) {
+        if (confirm("আপনি কি নিশ্চিতভাবে এই Mock Test-টি ডিলিট করতে চান?")) {
+            SITE_CONFIG.mockTests.splice(index, 1);
+            saveLocalState();
+            renderAll();
+        }
+    }
+
+    function addNewPdfNote() {
+        const title = document.getElementById("new-pdf-title").value.trim();
+        const desc = document.getElementById("new-pdf-desc").value.trim() || "ফ্রি স্টাডি নোটস PDF";
+        const link = document.getElementById("new-pdf-link").value.trim();
+
+        if (!title || !link) {
+            alert("দয়া করে PDF-এর নাম এবং লিংক দিন।");
+            return;
+        }
+
+        SITE_CONFIG.pdfNotes.unshift({ title, desc, link });
+        saveLocalState();
+        renderAll();
+        document.getElementById("new-pdf-title").value = "";
+        document.getElementById("new-pdf-desc").value = "";
+        document.getElementById("new-pdf-link").value = "";
+        alert("✅ PDF নোটস যুক্ত হয়েছে! লাইভ সাইটে আপডেট করতে 'Save & Download Updated Site' বাটনে ক্লিক করুন।");
+    }
+
+    function deletePdfNote(index) {
+        if (confirm("আপনি কি নিশ্চিতভাবে এই PDF নোটসটি ডিলিট করতে চান?")) {
+            SITE_CONFIG.pdfNotes.splice(index, 1);
+            saveLocalState();
+            renderAll();
+        }
+    }
+
+    function saveGeneralSettings() {
+        const newNotice = document.getElementById("edit-notice-input").value.trim();
+        const newPass = document.getElementById("edit-admin-pass").value.trim();
+
+        if (newNotice) SITE_CONFIG.noticeText = newNotice;
+        if (newPass) {
+            if (newPass.length < 4) {
+                alert("পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের হতে হবে।");
+                return;
+            }
+            SITE_CONFIG.adminPassword = newPass;
+            document.getElementById("edit-admin-pass").value = "";
+        }
+
+        saveLocalState();
+        renderAll();
+        alert("✅ Settings সেভ হয়েছে! স্থায়ীভাবে সেভ রাখতে 'Save & Download Updated Site' বাটনে ক্লিক করুন।");
+    }
+
+    // Export standalone HTML with embedded updated SITE_CONFIG so everyone sees updates on Netlify
+    function exportUpdatedWebsite() {
+        const docClone = document.documentElement.cloneNode(true);
+        
+        // Reset UI states in exported HTML
+        docClone.querySelector("#admin-dashboard").style.display = "none";
+        docClone.querySelector("#admin-login-modal").style.display = "none";
+        docClone.querySelector("#admin-nav-btn").innerText = "🔒 Admin";
+        docClone.querySelector("#quiz-play-area").style.display = "none";
+        docClone.querySelector("#mock-list-container").style.display = "block";
+        docClone.querySelector("#mock-list-container").innerHTML = "";
+        docClone.querySelector("#pdf-list-container").innerHTML = "";
+
+        const dataScript = docClone.querySelector("#site-data-script");
+        dataScript.textContent = `\n    let SITE_CONFIG = ${JSON.stringify(SITE_CONFIG, null, 4)};\n`;
+
+        const fullHtml = "<!DOCTYPE html>\n" + docClone.outerHTML;
+        const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "index.html";
+        a.click();
+    }
+
+    renderAll();
+</script>
+
+</body>
+</html>
