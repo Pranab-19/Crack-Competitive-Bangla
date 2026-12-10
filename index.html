@@ -14,11 +14,29 @@
             --green-light: #dcfce7;
             --white: #ffffff;
             --bg: #f4f7fb;
+            --card-bg: #ffffff;
             --text: #0f172a;
             --muted: #64748b;
             --border: #dbeafe;
+            --input-border: #cbd5e1;
             --red: #dc2626;
             --red-light: #fee2e2;
+        }
+
+        body.night-mode {
+            --blue-dark: #93c5fd;
+            --blue: #3b82f6;
+            --blue-light: #1e293b;
+            --green-dark: #4ade80;
+            --green: #22c55e;
+            --green-light: #14532d;
+            --bg: #0b1120;
+            --card-bg: #111827;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --border: #1e293b;
+            --input-border: #334155;
+            --red-light: #450a0a;
         }
 
         * {
@@ -33,48 +51,48 @@
             color: var(--text);
             line-height: 1.55;
             padding-bottom: 50px;
+            transition: background-color 0.2s, color 0.2s;
         }
 
         /* Navbar */
         header {
-            background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 60%, var(--green-dark) 100%);
-            color: var(--white);
-            padding: 16px 20px;
+            background: linear-gradient(135deg, #0f2952 0%, #1d4ed8 60%, #15803d 100%);
+            color: #ffffff;
+            padding: 14px 16px;
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 3px 12px rgba(15, 41, 82, 0.2);
+            box-shadow: 0 3px 12px rgba(15, 41, 82, 0.25);
         }
 
         .nav-container {
             max-width: 960px;
             margin: 0 auto;
             display: flex;
-            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 10px;
         }
 
         .brand {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 11px;
         }
 
         .logo-badge {
             width: 48px;
             height: 48px;
             border-radius: 50%;
-            background: var(--white);
-            color: var(--blue-dark);
+            background: #ffffff;
+            color: #0f2952;
             font-weight: 800;
             font-size: 1.15rem;
             display: flex;
             align-items: center;
             justify-content: center;
             box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-            border: 2.5px solid var(--green);
+            border: 2.5px solid #22c55e;
             overflow: hidden;
             flex-shrink: 0;
         }
@@ -86,13 +104,13 @@
         }
 
         .brand-title {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 800;
-            letter-spacing: 0.3px;
+            letter-spacing: 0.2px;
         }
 
         .brand-sub {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             opacity: 0.92;
         }
 
@@ -100,38 +118,112 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            flex-wrap: wrap;
         }
 
-        .btn-wa {
-            background: #25D366;
-            color: var(--white);
-            text-decoration: none;
-            padding: 8px 14px;
-            border-radius: 8px;
-            font-size: 0.85rem;
+        .btn-menu-corner {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            padding: 8px 13px;
+            border-radius: 10px;
+            font-size: 0.9rem;
             font-weight: 700;
+            cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+
+        .btn-menu-corner:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-admin-secret {
+            display: none;
+            background: #f59e0b;
+            color: #0f172a;
             border: none;
-            cursor: pointer;
-        }
-
-        .btn-wa:hover {
-            background: #1ebe5d;
-        }
-
-        .btn-admin-toggle {
-            background: rgba(255, 255, 255, 0.18);
-            color: var(--white);
-            border: 1px solid rgba(255, 255, 255, 0.45);
             padding: 8px 12px;
-            border-radius: 8px;
+            border-radius: 10px;
             font-size: 0.82rem;
-            font-weight: 700;
+            font-weight: 800;
             cursor: pointer;
+        }
+
+        /* Side Drawer Menu */
+        .drawer-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            z-index: 300;
+        }
+
+        .side-drawer {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: 295px;
+            max-width: 85vw;
+            height: 100%;
+            background: var(--card-bg);
+            color: var(--text);
+            z-index: 301;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.25);
+            transition: right 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .side-drawer.open {
+            right: 0;
+        }
+
+        .drawer-head {
+            background: linear-gradient(135deg, #0f2952 0%, #1d4ed8 100%);
+            color: #ffffff;
+            padding: 18px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .drawer-body {
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .drawer-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            text-align: left;
+            padding: 11px 13px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            font-size: 0.92rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .drawer-item:hover {
+            border-color: var(--blue);
+        }
+
+        .drawer-section-title {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-top: 8px;
+            padding-left: 4px;
         }
 
         /* Hero Banner */
@@ -142,9 +234,9 @@
         }
 
         .hero-box {
-            background: var(--white);
+            background: var(--card-bg);
             border-radius: 16px;
-            padding: 22px 20px;
+            padding: 20px 18px;
             border: 1px solid var(--border);
             border-top: 5px solid var(--green);
             box-shadow: 0 2px 10px rgba(29, 78, 216, 0.06);
@@ -156,7 +248,7 @@
         }
 
         .hero-text h1 {
-            font-size: 1.35rem;
+            font-size: 1.32rem;
             color: var(--blue-dark);
             margin-bottom: 6px;
         }
@@ -182,7 +274,7 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
-            min-width: 220px;
+            min-width: 225px;
         }
 
         /* Main Container */
@@ -207,7 +299,7 @@
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 8px;
-            background: var(--white);
+            background: var(--card-bg);
             padding: 6px;
             border-radius: 12px;
             border: 1px solid var(--border);
@@ -227,8 +319,8 @@
         }
 
         .tab-btn.active {
-            background: linear-gradient(135deg, var(--blue) 0%, var(--green) 100%);
-            color: var(--white);
+            background: linear-gradient(135deg, #1d4ed8 0%, #16a34a 100%);
+            color: #ffffff;
             box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
         }
 
@@ -242,7 +334,7 @@
 
         /* Cards */
         .card {
-            background: var(--white);
+            background: var(--card-bg);
             border-radius: 12px;
             padding: 16px;
             margin-bottom: 12px;
@@ -276,20 +368,38 @@
             flex-wrap: wrap;
         }
 
+        .badges-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+
         .free-tag {
             display: inline-block;
             background: var(--green-light);
             color: var(--green-dark);
             font-weight: 800;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             padding: 2px 9px;
             border-radius: 6px;
-            margin-bottom: 5px;
+        }
+
+        .completed-tag {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e40af;
+            font-weight: 800;
+            font-size: 0.78rem;
+            padding: 2px 10px;
+            border-radius: 6px;
+            border: 1px solid #93c5fd;
         }
 
         .btn-green {
-            background: var(--green);
-            color: var(--white);
+            background: #16a34a;
+            color: #ffffff;
             border: none;
             padding: 9px 16px;
             border-radius: 8px;
@@ -301,11 +411,11 @@
             text-align: center;
         }
 
-        .btn-green:hover { background: var(--green-dark); }
+        .btn-green:hover { background: #15803d; }
 
         .btn-blue {
-            background: var(--blue);
-            color: var(--white);
+            background: #1d4ed8;
+            color: #ffffff;
             border: none;
             padding: 9px 16px;
             border-radius: 8px;
@@ -315,11 +425,27 @@
             text-decoration: none;
             display: inline-block;
             text-align: center;
+        }
+
+        .btn-wa {
+            background: #25D366;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border: none;
+            cursor: pointer;
         }
 
         .btn-share-wa {
-            background: #e8fdf0;
-            color: #128c7e;
+            background: var(--green-light);
+            color: var(--green-dark);
             border: 1.5px solid #25D366;
             padding: 8px 13px;
             border-radius: 8px;
@@ -332,14 +458,9 @@
             gap: 5px;
         }
 
-        .btn-share-wa:hover {
-            background: #25D366;
-            color: var(--white);
-        }
-
         .btn-danger {
-            background: var(--red);
-            color: var(--white);
+            background: #dc2626;
+            color: #ffffff;
             border: none;
             padding: 6px 12px;
             border-radius: 6px;
@@ -351,7 +472,7 @@
         .empty-state {
             text-align: center;
             padding: 36px 16px;
-            background: var(--white);
+            background: var(--card-bg);
             border-radius: 12px;
             border: 1px dashed #93c5fd;
             color: var(--muted);
@@ -379,9 +500,10 @@
             text-align: left;
             padding: 11px 14px;
             margin-top: 8px;
-            border: 1.5px solid #cbd5e1;
+            border: 1.5px solid var(--input-border);
             border-radius: 8px;
-            background: var(--white);
+            background: var(--card-bg);
+            color: var(--text);
             font-size: 0.95rem;
             cursor: pointer;
         }
@@ -411,7 +533,8 @@
             width: 26px;
             height: 26px;
             border-radius: 50%;
-            background: #e2e8f0;
+            background: var(--blue-light);
+            color: var(--blue-dark);
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -427,19 +550,20 @@
             position: fixed;
             inset: 0;
             background: rgba(15, 23, 42, 0.65);
-            z-index: 200;
+            z-index: 250;
             align-items: center;
             justify-content: center;
             padding: 16px;
         }
 
         .modal-box {
-            background: var(--white);
+            background: var(--card-bg);
+            color: var(--text);
             border-radius: 14px;
             padding: 22px;
             width: 100%;
-            max-width: 420px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            max-width: 430px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
             border-top: 5px solid var(--blue);
         }
 
@@ -458,8 +582,10 @@
         .form-control {
             width: 100%;
             padding: 10px 12px;
-            border: 1.5px solid #cbd5e1;
+            border: 1.5px solid var(--input-border);
             border-radius: 8px;
+            background: var(--bg);
+            color: var(--text);
             font-size: 0.92rem;
         }
 
@@ -471,7 +597,7 @@
         /* Admin Dashboard */
         #admin-dashboard {
             display: none;
-            background: #f0fdf4;
+            background: var(--green-light);
             border: 2px solid var(--green);
             border-radius: 14px;
             padding: 18px;
@@ -484,7 +610,7 @@
             align-items: center;
             margin-bottom: 14px;
             padding-bottom: 10px;
-            border-bottom: 1px solid #bbf7d0;
+            border-bottom: 1px solid rgba(22, 163, 74, 0.3);
             flex-wrap: wrap;
             gap: 10px;
         }
@@ -502,10 +628,10 @@
         }
 
         .admin-subcard {
-            background: var(--white);
+            background: var(--card-bg);
             padding: 14px;
             border-radius: 10px;
-            border: 1px solid #bbf7d0;
+            border: 1px solid var(--border);
         }
 
         footer {
@@ -530,13 +656,58 @@
             </div>
         </div>
         <div class="nav-actions">
-            <a id="nav-free-group-btn" href="https://chat.whatsapp.com/L2mYtmRWmxyGqzaWfG3wPI?s=cl&p=a&mlu=4&ilr=4&iam=2" target="_blank" class="btn-wa">
-                👥 Free WhatsApp Group
-            </a>
-            <button class="btn-admin-toggle" id="admin-nav-btn" onclick="openAdminAuth()">🔒 Admin</button>
+            <button class="btn-admin-secret" id="admin-nav-btn" onclick="openAdminAuth()">🔓 Admin</button>
+            <button class="btn-menu-corner" onclick="toggleDrawer(true)">☰ Menu</button>
         </div>
     </div>
 </header>
+
+<!-- Side Drawer Menu (Student Utilities + Day/Night Mode) -->
+<div class="drawer-backdrop" id="drawer-backdrop" onclick="toggleDrawer(false)"></div>
+<aside class="side-drawer" id="side-drawer">
+    <div class="drawer-head">
+        <div>
+            <div style="font-weight:800; font-size:1.05rem;">Crack Competitive Bangla</div>
+            <div style="font-size:0.76rem; opacity:0.9;">Student Menu &amp; Tools</div>
+        </div>
+        <button onclick="toggleDrawer(false)" style="background:rgba(255,255,255,0.2); border:none; color:#fff; width:30px; height:30px; border-radius:8px; font-weight:800; cursor:pointer;">✕</button>
+    </div>
+    <div class="drawer-body">
+        <div class="drawer-section-title">Display Setting</div>
+        <button class="drawer-item" id="theme-toggle-btn" onclick="toggleTheme()">
+            <span>🌙 Night Mode চালু করো</span>
+            <span id="theme-badge">OFF</span>
+        </button>
+
+        <div class="drawer-section-title">Study Sections</div>
+        <button class="drawer-item" onclick="switchTabFromMenu('mock')">
+            <span>📝 All Mock Tests</span>
+            <span>→</span>
+        </button>
+        <button class="drawer-item" onclick="switchTabFromMenu('notes')">
+            <span>📚 PDF Study Notes</span>
+            <span>→</span>
+        </button>
+        <button class="drawer-item" onclick="openProgressModal()">
+            <span>📊 আমার Completed Tests</span>
+            <span id="menu-completed-count">0</span>
+        </button>
+
+        <div class="drawer-section-title">Community &amp; Support</div>
+        <a id="menu-free-group-btn" href="https://chat.whatsapp.com/L2mYtmRWmxyGqzaWfG3wPI?s=cl&p=a&mlu=4&ilr=4&iam=2" target="_blank" class="drawer-item" style="background:var(--green-light); color:var(--green-dark);">
+            <span>👥 Free WhatsApp Group</span>
+            <span>Join ↗</span>
+        </a>
+        <button class="drawer-item" onclick="openDirectMessageModal()">
+            <span>💬 Direct Message to Sir</span>
+            <span>Send ↗</span>
+        </button>
+        <button class="drawer-item" onclick="switchTabFromMenu('about')">
+            <span>ℹ️ Exam Instructions &amp; About</span>
+            <span>→</span>
+        </button>
+    </div>
+</aside>
 
 <section class="hero">
     <div class="hero-box">
@@ -549,16 +720,16 @@
             <a id="hero-free-group-btn" href="https://chat.whatsapp.com/L2mYtmRWmxyGqzaWfG3wPI?s=cl&p=a&mlu=4&ilr=4&iam=2" target="_blank" class="btn-green">
                 📲 Free WhatsApp Group-এ যুক্ত হও
             </a>
-            <a href="https://wa.me/919832990058?text=Hello%20Pranab%20Sir,%20Crack%20Competitive%20Bangla%20website%20theke%20message%20korchi." target="_blank" class="btn-blue">
-                💬 সরাসরি WhatsApp: 9832990058
-            </a>
+            <button class="btn-wa" onclick="openDirectMessageModal()">
+                💬 Direct WhatsApp Message
+            </button>
         </div>
     </div>
 </section>
 
 <div class="main-container">
 
-    <!-- ================= ADMIN CONTROL PANEL (শুধুমাত্র Pranab Gope-এর জন্য) ================= -->
+    <!-- ================= ADMIN CONTROL PANEL (শুধুমাত্র গোপন লিংকে লগইন করলে দেখা যাবে) ================= -->
     <div id="admin-dashboard">
         <div class="admin-header">
             <div>
@@ -610,7 +781,7 @@
                 </div>
                 <button class="btn-blue" style="width:100%; margin-bottom: 14px;" onclick="addNewPdfNote()">➕ PDF যোগ করো</button>
 
-                <hr style="border:0; border-top:1px solid #e2e8f0; margin:12px 0;">
+                <hr style="border:0; border-top:1px solid var(--border); margin:12px 0;">
 
                 <h3 style="color: var(--blue-dark); font-size: 0.95rem; margin-bottom: 8px;">⚙️ Group Link, লোগো ছবি ও পাসওয়ার্ড</h3>
                 <div class="form-group">
@@ -618,8 +789,8 @@
                     <input type="url" id="edit-free-group" class="form-control" placeholder="https://chat.whatsapp.com/...">
                 </div>
                 <div class="form-group">
-                    <label>🖼️ তোমার ছবির Direct Link (Logo-র জায়গায় দেখাতে):</label>
-                    <input type="url" id="edit-logo-url" class="form-control" placeholder="https://i.ibb.co/... (imgbb.com থেকে লিংক দিন)">
+                    <label>🖼️ তোমার ছবির Direct Link (https://i.ibb.co/...):</label>
+                    <input type="url" id="edit-logo-url" class="form-control" placeholder="https://i.ibb.co/...">
                 </div>
                 <div class="form-group">
                     <label>📢 নোটিশ বোর্ড টেক্সট:</label>
@@ -641,9 +812,9 @@
 
     <!-- Navigation Tabs -->
     <div class="tabs-bar">
-        <button class="tab-btn active" onclick="switchTab('mock', this)">📝 Mock Tests</button>
-        <button class="tab-btn" onclick="switchTab('notes', this)">📚 PDF Notes</button>
-        <button class="tab-btn" onclick="switchTab('about', this)">👨‍🏫 About &amp; Group</button>
+        <button class="tab-btn active" id="tab-btn-mock" onclick="switchTab('mock', this)">📝 Mock Tests</button>
+        <button class="tab-btn" id="tab-btn-notes" onclick="switchTab('notes', this)">📚 PDF Notes</button>
+        <button class="tab-btn" id="tab-btn-about" onclick="switchTab('about', this)">👨‍🏫 About &amp; Contact</button>
     </div>
 
     <!-- ================= TAB 1: FREE MOCK TESTS ================= -->
@@ -668,7 +839,7 @@
         <div id="pdf-list-container"></div>
     </div>
 
-    <!-- ================= TAB 3: ABOUT & GROUP ================= -->
+    <!-- ================= TAB 3: ABOUT & CONTACT ================= -->
     <div id="panel-about" class="section-panel">
         <div class="card">
             <h2 style="color: var(--blue-dark); margin-bottom: 8px;">Crack Competitive Bangla সম্পর্কে</h2>
@@ -676,16 +847,16 @@
                 স্বাগতম! আমি <strong>Pranab Gope</strong>। পশ্চিমবঙ্গের সমস্ত প্রতিযোগিতামূলক পরীক্ষার (WBCS, WBPSC, WBP, KP, WB Primary TET, Rail, SSC) ছাত্রছাত্রীদের সহজ বাংলায় মানসম্মত স্টাডি নোটস ও ফ্রি অনলাইন মক টেস্ট পৌঁছে দেওয়ার লক্ষ্যেই <strong>Crack Competitive Bangla</strong>-র পথচলা।
             </p>
             <div style="background: var(--blue-light); padding: 14px; border-radius: 10px; margin-bottom: 14px;">
-                <p style="font-weight: 700; color: var(--blue-dark); margin-bottom: 4px;">📞 সরাসরি যোগাযোগ ও ফ্রি স্টাডি গ্রুপ:</p>
-                <p style="font-size: 0.92rem;">যেকোনো নোটস, মক টেস্ট বা পরীক্ষার বিষয়ে সাহায্যের জন্য আমাদের ফ্রি WhatsApp গ্রুপে যুক্ত হও অথবা সরাসরি মেসেজ করো: <strong>9832990058</strong></p>
+                <p style="font-weight: 700; color: var(--blue-dark); margin-bottom: 4px;">📲 সরাসরি যোগাযোগ ও ফ্রি স্টাডি গ্রুপ:</p>
+                <p style="font-size: 0.92rem;">যেকোনো নোটস, মক টেস্ট বা পরীক্ষার বিষয়ে সাহায্যের জন্য নিচের বাটনে ক্লিক করে সরাসরি মেসেজ পাঠাতে পারো অথবা আমাদের ফ্রি WhatsApp গ্রুপে যুক্ত হতে পারো।</p>
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
                 <a id="about-free-group-btn" href="https://chat.whatsapp.com/L2mYtmRWmxyGqzaWfG3wPI?s=cl&p=a&mlu=4&ilr=4&iam=2" target="_blank" class="btn-green">
                     👥 Free WhatsApp Group-এ জয়েন করো
                 </a>
-                <a href="https://wa.me/919832990058?text=Hello%20Pranab%20Sir!" target="_blank" class="btn-blue">
-                    💬 WhatsApp-এ মেসেজ পাঠাও
-                </a>
+                <button class="btn-wa" onclick="openDirectMessageModal()">
+                    💬 Direct WhatsApp Message
+                </button>
             </div>
         </div>
     </div>
@@ -699,14 +870,46 @@
     </div>
 </footer>
 
-<!-- Admin Login Modal -->
+<!-- Direct WhatsApp Message Modal (Phone Number Hidden) -->
+<div class="modal-backdrop" id="direct-msg-modal">
+    <div class="modal-box" style="border-top-color: #25D366;">
+        <h3 style="color: var(--blue-dark); margin-bottom: 6px;">💬 Direct WhatsApp Message</h3>
+        <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 12px;">তোমার প্রশ্ন বা মতামত লিখে নিচের বাটনে ক্লিক করলে সরাসরি WhatsApp-এ মেসেজ চলে যাবে:</p>
+        <div class="form-group">
+            <label>তোমার নাম:</label>
+            <input type="text" id="student-msg-name" class="form-control" placeholder="যেমন: Rahul Das">
+        </div>
+        <div class="form-group">
+            <label>মেসেজ লিখুন:</label>
+            <textarea id="student-msg-body" class="form-control" style="min-height:85px;" placeholder="Hello Pranab Sir, amar ekta help lagbe..."></textarea>
+        </div>
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:12px;">
+            <button class="btn-danger" style="padding:9px 14px;" onclick="closeDirectMessageModal()">বাতিল</button>
+            <button class="btn-wa" onclick="sendDirectWhatsApp()">📲 Send on WhatsApp</button>
+        </div>
+    </div>
+</div>
+
+<!-- Student Progress Modal -->
+<div class="modal-backdrop" id="progress-modal">
+    <div class="modal-box" style="border-top-color: var(--green);">
+        <h3 style="color: var(--blue-dark); margin-bottom: 6px;">📊 তোমার Completed Mock Tests</h3>
+        <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 12px;">তুমি যে মক টেস্টগুলো ইতিমধ্যে সাবমিট করেছ তার তালিকা:</p>
+        <div id="completed-history-list" style="max-height:240px; overflow-y:auto; margin-bottom:12px;"></div>
+        <div style="display:flex; justify-content:flex-end;">
+            <button class="btn-blue" onclick="closeProgressModal()">বন্ধ করো</button>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Login Modal (Only opens via secret URL ?admin=pranab) -->
 <div class="modal-backdrop" id="admin-login-modal">
     <div class="modal-box">
-        <h3 style="color: var(--blue-dark); margin-bottom: 6px;">🔒 Admin Login</h3>
-        <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 14px;">শুধুমাত্র ওয়েবসাইট অ্যাডমিন (Pranab Gope) লগইন করতে পারবেন।</p>
+        <h3 style="color: var(--blue-dark); margin-bottom: 6px;">🔒 Admin Login (Pranab Gope)</h3>
+        <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 14px;">ওয়েবসাইট অ্যাডমিন পাসওয়ার্ড দিয়ে লগইন করুন:</p>
         <div class="form-group">
             <label>Admin Password:</label>
-            <input type="password" id="admin-pass-input" class="form-control" placeholder="পাসওয়ার্ড দিন (ডিফল্ট: pranab123)" onkeydown="if(event.key==='Enter') verifyAdminLogin()">
+            <input type="password" id="admin-pass-input" class="form-control" placeholder="পাসওয়ার্ড দিন" onkeydown="if(event.key==='Enter') verifyAdminLogin()">
         </div>
         <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:14px;">
             <button class="btn-danger" style="padding:9px 14px;" onclick="closeAdminAuth()">বাতিল</button>
@@ -717,12 +920,13 @@
 
 <script id="site-data-script">
     let SITE_CONFIG = {
-        adminPassword: "pranab123",
+        adminPassword: "Pranab@610",
         freeGroupLink: "https://chat.whatsapp.com/L2mYtmRWmxyGqzaWfG3wPI?s=cl&p=a&mlu=4&ilr=4&iam=2",
-        logoUrl: "",
+        logoUrl: "https://ibb.co/y2RB8JW",
         noticeText: "📢 নোটিশ: নিয়মিত ফ্রি মক টেস্ট ও স্টাডি নোটস পেতে আমাদের Free WhatsApp গ্রুপে যুক্ত থাকো।",
         mockTests: [
             {
+                id: "gk_set_01",
                 title: "GK Special Mock Test - Set 01 (50 Questions)",
                 timeMins: 25,
                 negMark: 0.25,
@@ -785,13 +989,15 @@
 </script>
 
 <script>
-    const savedLocal = localStorage.getItem("ccb_free_site_v1");
+    const WA_CONTACT_B64 = "OTE5ODMyOTkwMDU4";
+
+    const savedLocal = localStorage.getItem("ccb_free_site_v2");
     if (savedLocal) {
         try {
             const parsed = JSON.parse(savedLocal);
             if (parsed.adminPassword) SITE_CONFIG.adminPassword = parsed.adminPassword;
             if (parsed.freeGroupLink) SITE_CONFIG.freeGroupLink = parsed.freeGroupLink;
-            if (parsed.logoUrl !== undefined) SITE_CONFIG.logoUrl = parsed.logoUrl;
+            if (parsed.logoUrl) SITE_CONFIG.logoUrl = parsed.logoUrl;
             if (parsed.noticeText) SITE_CONFIG.noticeText = parsed.noticeText;
             if (Array.isArray(parsed.pdfNotes)) SITE_CONFIG.pdfNotes = parsed.pdfNotes;
             if (Array.isArray(parsed.mockTests) && parsed.mockTests.length > 0) {
@@ -800,27 +1006,109 @@
         } catch (e) {}
     }
 
+    let completedTestsMap = {};
+    try {
+        completedTestsMap = JSON.parse(localStorage.getItem("ccb_completed_tests_v1") || "{}");
+    } catch (e) {}
+
+    let isNightMode = localStorage.getItem("ccb_night_mode") === "true";
+
     let isAdminLoggedIn = false;
     let activeQuiz = null;
+    let activeQuizIndex = null;
     let userSelections = [];
     let quizFinished = false;
     let quizTimer = null;
     let secondsLeft = 0;
 
+    function applyTheme() {
+        const btn = document.getElementById("theme-toggle-btn");
+        const badge = document.getElementById("theme-badge");
+        if (isNightMode) {
+            document.body.classList.add("night-mode");
+            btn.firstElementChild.innerText = "☀️ Day Mode চালু করো";
+            badge.innerText = "ON";
+        } else {
+            document.body.classList.remove("night-mode");
+            btn.firstElementChild.innerText = "🌙 Night Mode চালু করো";
+            badge.innerText = "OFF";
+        }
+    }
+
+    function toggleTheme() {
+        isNightMode = !isNightMode;
+        localStorage.setItem("ccb_night_mode", isNightMode ? "true" : "false");
+        applyTheme();
+    }
+
+    function toggleDrawer(open) {
+        const drawer = document.getElementById("side-drawer");
+        const backdrop = document.getElementById("drawer-backdrop");
+        if (open) {
+            drawer.classList.add("open");
+            backdrop.style.display = "block";
+        } else {
+            drawer.classList.remove("open");
+            backdrop.style.display = "none";
+        }
+    }
+
+    function switchTabFromMenu(tab) {
+        toggleDrawer(false);
+        const btn = document.getElementById("tab-btn-" + tab);
+        if (btn) switchTab(tab, btn);
+    }
+
     function saveLocalState() {
-        localStorage.setItem("ccb_free_site_v1", JSON.stringify(SITE_CONFIG));
+        localStorage.setItem("ccb_free_site_v2", JSON.stringify(SITE_CONFIG));
+    }
+
+    function checkSecretAdminAccess() {
+        const params = new URLSearchParams(window.location.search);
+        const adminKey = params.get("admin");
+        if (adminKey && adminKey.toLowerCase() === "pranab") {
+            document.getElementById("admin-nav-btn").style.display = "inline-block";
+            openAdminAuth();
+        }
+    }
+
+    function renderLogo() {
+        const logoBox = document.getElementById("brand-logo-box");
+        const url = (SITE_CONFIG.logoUrl || "").trim();
+        if (!url) {
+            logoBox.innerText = "CCB";
+            return;
+        }
+        const img = document.createElement("img");
+        img.alt = "Pranab Gope";
+        let attempt = 0;
+        const candidates = [url];
+        if (url.includes("ibb.co/") && !url.includes("i.ibb.co/")) {
+            const code = url.split("ibb.co/")[1].split("/")[0];
+            candidates.push("https://i.ibb.co/" + code + "/image.jpg");
+            candidates.push("https://i.ibb.co/" + code + "/image.png");
+            candidates.push("https://i.ibb.co/" + code + "/logo.jpg");
+            candidates.push("https://i.ibb.co/" + code + "/logo.png");
+        }
+        img.onerror = function() {
+            attempt++;
+            if (attempt < candidates.length) {
+                img.src = candidates[attempt];
+            } else {
+                logoBox.innerText = "CCB";
+            }
+        };
+        img.src = candidates[0];
+        logoBox.innerHTML = "";
+        logoBox.appendChild(img);
     }
 
     function renderAll() {
-        const logoBox = document.getElementById("brand-logo-box");
-        if (SITE_CONFIG.logoUrl && SITE_CONFIG.logoUrl.trim() !== "") {
-            logoBox.innerHTML = `<img src="${SITE_CONFIG.logoUrl}" alt="Pranab Gope">`;
-        } else {
-            logoBox.innerText = "CCB";
-        }
+        applyTheme();
+        renderLogo();
 
         const groupUrl = SITE_CONFIG.freeGroupLink || "https://chat.whatsapp.com/L2mYtmRWmxyGqzaWfG3wPI?s=cl&p=a&mlu=4&ilr=4&iam=2";
-        document.getElementById("nav-free-group-btn").href = groupUrl;
+        document.getElementById("menu-free-group-btn").href = groupUrl;
         document.getElementById("hero-free-group-btn").href = groupUrl;
         document.getElementById("about-free-group-btn").href = groupUrl;
         document.getElementById("footer-free-group-btn").href = groupUrl;
@@ -830,23 +1118,70 @@
         document.getElementById("edit-free-group").value = groupUrl;
         document.getElementById("edit-logo-url").value = SITE_CONFIG.logoUrl || "";
 
+        const completedCount = Object.keys(completedTestsMap).length;
+        document.getElementById("menu-completed-count").innerText = completedCount;
+
         renderMockTestsList();
         renderPdfNotesList();
     }
 
     function switchTab(tab, btn) {
         document.querySelectorAll(".section-panel").forEach(p => p.classList.remove("active"));
-        document.getElementById(`panel-${tab}`).classList.add("active");
+        document.getElementById("panel-" + tab).classList.add("active");
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
+    }
+
+    function openDirectMessageModal() {
+        toggleDrawer(false);
+        document.getElementById("direct-msg-modal").style.display = "flex";
+    }
+
+    function closeDirectMessageModal() {
+        document.getElementById("direct-msg-modal").style.display = "none";
+    }
+
+    function sendDirectWhatsApp() {
+        const sName = document.getElementById("student-msg-name").value.trim() || "Student";
+        const sMsg = document.getElementById("student-msg-body").value.trim() || "Hello Pranab Sir, Crack Competitive Bangla website theke message korchi.";
+        const phone = atob(WA_CONTACT_B64);
+        const fullText = "Hello Pranab Sir,\nনাম: " + sName + "\nবার্তা: " + sMsg;
+        window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(fullText), "_blank");
+        closeDirectMessageModal();
+    }
+
+    function openProgressModal() {
+        toggleDrawer(false);
+        const list = document.getElementById("completed-history-list");
+        const keys = Object.keys(completedTestsMap);
+        if (keys.length === 0) {
+            list.innerHTML = "<p style='color:var(--muted); font-size:0.9rem;'>তুমি এখনো কোনো মক টেস্ট সাবমিট করোনি।</p>";
+        } else {
+            list.innerHTML = "";
+            keys.forEach(k => {
+                const entry = completedTestsMap[k];
+                const div = document.createElement("div");
+                div.style.cssText = "padding:10px; border:1px solid var(--border); border-radius:8px; margin-bottom:8px; background:var(--bg);";
+                div.innerHTML = "<div style='font-weight:700; color:var(--blue-dark);'>Completed ✅ " + entry.title + "</div><div style='font-size:0.84rem; color:var(--green-dark); font-weight:700;'>স্কোর: " + entry.score + " | তারিখ: " + entry.date + "</div>";
+                list.appendChild(div);
+            });
+        }
+        document.getElementById("progress-modal").style.display = "flex";
+    }
+
+    function closeProgressModal() {
+        document.getElementById("progress-modal").style.display = "none";
     }
 
     function shareTestOnWhatsApp(index) {
         const test = SITE_CONFIG.mockTests[index];
         const siteUrl = window.location.origin + window.location.pathname;
         const shareText = "📢 *Crack Competitive Bangla - Free Online Mock Test*\n\n📝 *" + test.title + "*\n❓ মোট প্রশ্ন: " + test.questions.length + "টি | ⏱️ সময়: " + test.timeMins + " মিনিট | ➖ নেগেটিভ: -" + test.negMark + "\n\n🔗 পরীক্ষা দেওয়ার লিংক:\n" + siteUrl + "\n\n📲 ফ্রি স্টাডি গ্রুপে যুক্ত হও:\n" + SITE_CONFIG.freeGroupLink;
-        const waUrl = "https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText);
-        window.open(waUrl, "_blank");
+        window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText), "_blank");
+    }
+
+    function getTestKey(test, index) {
+        return test.id || ("test_" + index + "_" + test.title);
     }
 
     function renderMockTestsList() {
@@ -857,7 +1192,7 @@
             container.innerHTML = `
                 <div class="empty-state">
                     <h3 style="color:var(--blue-dark); margin-bottom:6px;">📝 এখনো কোনো Mock Test আপলোড করা হয়নি</h3>
-                    <p style="font-size:0.88rem;">অ্যাডমিন (Pranab Gope) উপরের <strong>Admin</strong> বাটনে লগইন করে নতুন Mock Test আপলোড করুন।</p>
+                    <p style="font-size:0.88rem;">শীঘ্রই নতুন মক টেস্ট যুক্ত করা হবে।</p>
                 </div>
             `;
             return;
@@ -866,15 +1201,23 @@
         SITE_CONFIG.mockTests.forEach((test, index) => {
             const card = document.createElement("div");
             card.className = "card item-row";
+            const tKey = getTestKey(test, index);
+            const compData = completedTestsMap[tKey];
+            const completedBadge = compData ? `<span class="completed-tag">Completed ✅ (স্কোর: ${compData.score})</span>` : "";
+            const btnLabel = compData ? "🔄 আবার পরীক্ষা দাও" : "▶ পরীক্ষা দাও";
             const delBtn = isAdminLoggedIn ? `<button class="btn-danger" onclick="deleteMockTest(${index})">🗑️ Delete</button>` : "";
+
             card.innerHTML = `
                 <div class="item-info">
-                    <span class="free-tag">✅ FREE MOCK TEST</span>
+                    <div class="badges-row">
+                        <span class="free-tag">FREE MOCK TEST</span>
+                        ${completedBadge}
+                    </div>
                     <h3>${test.title}</h3>
                     <p>মোট প্রশ্ন: ${test.questions.length}টি | সময়: ${test.timeMins} মিনিট | নেগেটিভ মার্কিং: -${test.negMark}</p>
                 </div>
                 <div class="item-actions">
-                    <button class="btn-green" onclick="startQuiz(${index})">▶ পরীক্ষা দাও</button>
+                    <button class="btn-green" onclick="startQuiz(${index})">${btnLabel}</button>
                     <button class="btn-share-wa" onclick="shareTestOnWhatsApp(${index})">📲 Share on WhatsApp</button>
                     ${delBtn}
                 </div>
@@ -884,6 +1227,7 @@
     }
 
     function startQuiz(index) {
+        activeQuizIndex = index;
         activeQuiz = SITE_CONFIG.mockTests[index];
         userSelections = new Array(activeQuiz.questions.length).fill(null);
         quizFinished = false;
@@ -974,15 +1318,30 @@
         const neg = parseFloat(activeQuiz.negMark) || 0;
         const score = (right * 1) - (wrong * neg);
         const cleanScore = Number.isInteger(score) ? score : score.toFixed(2);
+        const scoreStr = cleanScore + " / " + activeQuiz.questions.length;
+
+        const tKey = getTestKey(activeQuiz, activeQuizIndex);
+        const today = new Date().toLocaleDateString("bn-IN");
+        completedTestsMap[tKey] = {
+            title: activeQuiz.title,
+            score: scoreStr,
+            date: today
+        };
+        localStorage.setItem("ccb_completed_tests_v1", JSON.stringify(completedTestsMap));
+        document.getElementById("menu-completed-count").innerText = Object.keys(completedTestsMap).length;
+
         const siteUrl = window.location.origin + window.location.pathname;
-        const resultMsg = "🏆 *Crack Competitive Bangla - " + activeQuiz.title + "*\n📊 আমার স্কোর: *" + cleanScore + " / " + activeQuiz.questions.length + "*\n✅ সঠিক: " + right + " | ❌ ভুল: " + wrong + "\n\n🔗 তুমিও ফ্রি মক টেস্ট দাও: " + siteUrl;
+        const resultMsg = "🏆 *Crack Competitive Bangla - " + activeQuiz.title + "*\n📊 আমার স্কোর: *" + scoreStr + "*\n✅ সঠিক: " + right + " | ❌ ভুল: " + wrong + "\n\n🔗 তুমিও ফ্রি মক টেস্ট দাও: " + siteUrl;
 
         const scoreCard = document.getElementById("quiz-score-card");
         scoreCard.style.display = "block";
         scoreCard.innerHTML = `
-            <h2 style="color:var(--green-dark); margin-bottom:6px;">🎉 তোমার স্কোর: ${cleanScore} / ${activeQuiz.questions.length}</h2>
+            <h2 style="color:var(--green-dark); margin-bottom:6px;">Completed ✅ | তোমার স্কোর: ${scoreStr}</h2>
             <p style="font-weight:700; font-size:0.92rem; margin-bottom:10px;">✅ সঠিক: ${right} | ❌ ভুল: ${wrong} | ⚪ বাদ: ${skip}</p>
-            <a href="https://api.whatsapp.com/send?text=${encodeURIComponent(resultMsg)}" target="_blank" class="btn-wa">📲 WhatsApp-এ Score শেয়ার করো</a>
+            <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                <a href="https://api.whatsapp.com/send?text=${encodeURIComponent(resultMsg)}" target="_blank" class="btn-wa">📲 WhatsApp-এ Score শেয়ার করো</a>
+                <button class="btn-blue" onclick="closeQuiz()">⬅️ মক টেস্ট তালিকায় ফিরে যাও</button>
+            </div>
         `;
         document.getElementById("submit-quiz-btn").style.display = "none";
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -992,6 +1351,7 @@
         clearInterval(quizTimer);
         document.getElementById("quiz-play-area").style.display = "none";
         document.getElementById("mock-list-container").style.display = "block";
+        renderMockTestsList();
     }
 
     function renderPdfNotesList() {
@@ -1046,6 +1406,7 @@
             isAdminLoggedIn = true;
             closeAdminAuth();
             document.getElementById("admin-dashboard").style.display = "block";
+            document.getElementById("admin-nav-btn").style.display = "inline-block";
             document.getElementById("admin-nav-btn").innerText = "🔓 Admin Active";
             renderAll();
         } else {
@@ -1056,7 +1417,7 @@
     function logoutAdmin() {
         isAdminLoggedIn = false;
         document.getElementById("admin-dashboard").style.display = "none";
-        document.getElementById("admin-nav-btn").innerText = "🔒 Admin";
+        document.getElementById("admin-nav-btn").style.display = "none";
         renderAll();
     }
 
@@ -1095,6 +1456,7 @@
         }
 
         SITE_CONFIG.mockTests.unshift({
+            id: "test_" + Date.now(),
             title,
             timeMins,
             negMark,
@@ -1168,9 +1530,14 @@
 
     function exportUpdatedWebsite() {
         const docClone = document.documentElement.cloneNode(true);
+        docClone.body.classList.remove("night-mode");
         docClone.querySelector("#admin-dashboard").style.display = "none";
         docClone.querySelector("#admin-login-modal").style.display = "none";
-        docClone.querySelector("#admin-nav-btn").innerText = "🔒 Admin";
+        docClone.querySelector("#direct-msg-modal").style.display = "none";
+        docClone.querySelector("#progress-modal").style.display = "none";
+        docClone.querySelector("#admin-nav-btn").style.display = "none";
+        docClone.querySelector("#side-drawer").classList.remove("open");
+        docClone.querySelector("#drawer-backdrop").style.display = "none";
         docClone.querySelector("#quiz-play-area").style.display = "none";
         docClone.querySelector("#mock-list-container").style.display = "block";
         docClone.querySelector("#mock-list-container").innerHTML = "";
@@ -1188,6 +1555,7 @@
     }
 
     renderAll();
+    checkSecretAdminAccess();
 </script>
 
 </body>
