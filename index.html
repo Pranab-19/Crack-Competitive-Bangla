@@ -562,7 +562,7 @@
             border-radius: 14px;
             padding: 22px;
             width: 100%;
-            max-width: 430px;
+            max-width: 440px;
             box-shadow: 0 10px 25px rgba(0,0,0,0.25);
             border-top: 5px solid var(--blue);
         }
@@ -914,6 +914,24 @@
         <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:14px;">
             <button class="btn-danger" style="padding:9px 14px;" onclick="closeAdminAuth()">বাতিল</button>
             <button class="btn-green" onclick="verifyAdminLogin()">Login</button>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile Fallback Export Modal (Works on ALL Android/iOS browsers if direct download is blocked) -->
+<div class="modal-backdrop" id="export-fallback-modal">
+    <div class="modal-box" style="border-top-color: var(--green);">
+        <h3 style="color: var(--blue-dark); margin-bottom: 6px;">💾 আপডেট হওয়া ওয়েবসাইট ফাইল</h3>
+        <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 10px;">
+            যদি ফোনের ব্রাউজারে ফাইলটি অটোমেটিক ডাউনলোড না হয়, তবে নিচের <strong>Download Now</strong> লিংকে চাপো অথবা <strong>Copy Full Code</strong> করে GitHub-এর <code>index.html</code> ফাইলে পেস্ট করো:
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <a id="manual-download-link" href="#" download="index.html" class="btn-green" style="flex:1;">⬇ Download index.html</a>
+            <button class="btn-blue" style="flex:1;" onclick="copyExportedCode()">📋 Copy Full Code</button>
+        </div>
+        <textarea id="exported-code-box" class="form-control" readonly style="min-height:90px; font-size:0.75rem;"></textarea>
+        <div style="display:flex; justify-content:flex-end; margin-top:10px;">
+            <button class="btn-danger" onclick="document.getElementById('export-fallback-modal').style.display='none'">বন্ধ করো</button>
         </div>
     </div>
 </div>
@@ -1528,30 +1546,67 @@
         alert("✅ সব Settings সেভ হয়েছে! স্থায়ীভাবে সেভ রাখতে 'Save & Download Updated Site' বাটনে ক্লিক করুন।");
     }
 
+    function copyExportedCode() {
+        const box = document.getElementById("exported-code-box");
+        box.select();
+        box.setSelectionRange(0, 999999);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(box.value).then(() => {
+                alert("✅ সম্পূর্ণ কোড কপি হয়েছে! এবার GitHub-এর index.html ফাইলে গিয়ে Edit (পেন্সিল আইকন) চেপে সব মুছে পেস্ট করে Commit করো।");
+            }).catch(() => {
+                document.execCommand("copy");
+                alert("✅ কোড কপি হয়েছে!");
+            });
+        } else {
+            document.execCommand("copy");
+            alert("✅ কোড কপি হয়েছে!");
+        }
+    }
+
+    // Mobile-safe HTML Export (Uses Data URI + DOM-attached anchor + Fallback Modal)
     function exportUpdatedWebsite() {
-        const docClone = document.documentElement.cloneNode(true);
-        docClone.body.classList.remove("night-mode");
-        docClone.querySelector("#admin-dashboard").style.display = "none";
-        docClone.querySelector("#admin-login-modal").style.display = "none";
-        docClone.querySelector("#direct-msg-modal").style.display = "none";
-        docClone.querySelector("#progress-modal").style.display = "none";
-        docClone.querySelector("#admin-nav-btn").style.display = "none";
-        docClone.querySelector("#side-drawer").classList.remove("open");
-        docClone.querySelector("#drawer-backdrop").style.display = "none";
-        docClone.querySelector("#quiz-play-area").style.display = "none";
-        docClone.querySelector("#mock-list-container").style.display = "block";
-        docClone.querySelector("#mock-list-container").innerHTML = "";
-        docClone.querySelector("#pdf-list-container").innerHTML = "";
+        try {
+            saveLocalState();
+            const docClone = document.documentElement.cloneNode(true);
+            docClone.body.classList.remove("night-mode");
+            docClone.querySelector("#admin-dashboard").style.display = "none";
+            docClone.querySelector("#admin-login-modal").style.display = "none";
+            docClone.querySelector("#direct-msg-modal").style.display = "none";
+            docClone.querySelector("#progress-modal").style.display = "none";
+            docClone.querySelector("#export-fallback-modal").style.display = "none";
+            docClone.querySelector("#admin-nav-btn").style.display = "none";
+            docClone.querySelector("#side-drawer").classList.remove("open");
+            docClone.querySelector("#drawer-backdrop").style.display = "none";
+            docClone.querySelector("#quiz-play-area").style.display = "none";
+            docClone.querySelector("#mock-list-container").style.display = "block";
+            docClone.querySelector("#mock-list-container").innerHTML = "";
+            docClone.querySelector("#pdf-list-container").innerHTML = "";
 
-        const dataScript = docClone.querySelector("#site-data-script");
-        dataScript.textContent = "\n    let SITE_CONFIG = " + JSON.stringify(SITE_CONFIG, null, 4) + ";\n";
+            const dataScript = docClone.querySelector("#site-data-script");
+            dataScript.textContent = "\n    let SITE_CONFIG = " + JSON.stringify(SITE_CONFIG, null, 4) + ";\n";
 
-        const fullHtml = "<!DOCTYPE html>\n" + docClone.outerHTML;
-        const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "index.html";
-        a.click();
+            const fullHtml = "<!DOCTYPE html>\n" + docClone.outerHTML;
+
+            // Method 1: UTF-8 Data URI (Works reliably in Android Chrome where blob: URLs sometimes fail)
+            const dataUri = "data:text/html;charset=utf-8," + encodeURIComponent(fullHtml);
+            const a = document.createElement("a");
+            a.style.display = "none";
+            a.href = dataUri;
+            a.setAttribute("download", "index.html");
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+                document.body.removeChild(a);
+            }, 500);
+
+            // Also populate fallback modal in case mobile WebView/browser blocks programmatic download
+            const manualLink = document.getElementById("manual-download-link");
+            manualLink.href = dataUri;
+            document.getElementById("exported-code-box").value = fullHtml;
+            document.getElementById("export-fallback-modal").style.display = "flex";
+        } catch (err) {
+            alert("❌ Export সমস্যা: " + err.message);
+        }
     }
 
     renderAll();
